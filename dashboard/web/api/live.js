@@ -1,5 +1,5 @@
 // Vercel function: tin crypto mới nhất cho tab Live (không thuộc kết quả nghiên cứu).
-// Nguồn: lô GKG 15 phút của GDELT (cùng nguồn và cùng bộ lọc tiêu đề với nghiên cứu, src/data/news_gdelt.py) + RSS The Block
+// Nguồn: lô GKG 15 phút của GDELT (cùng nguồn và cùng từ khóa với nghiên cứu, chưa có bộ lọc lạc đề NOISE của src/data/news_gdelt.py) + RSS The Block
 // (robots.txt cho phép). Chỉ tiêu đề + link. Không chấm FinBERT ở đây (Python/model không chạy trên Vercel); câu chuyện
 // thị trường gán theo từ khóa và được ghi rõ trên giao diện. Server local (dashboard/server.py) trả cùng schema kèm FinBERT.
 import { inflateRawSync } from 'node:zlib'

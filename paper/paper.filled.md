@@ -15,11 +15,11 @@ keywords_en: cryptocurrency; market sentiment; narrative; textual analysis; publ
 
 ## TÓM TẮT
 
-Nghiên cứu kiểm định thông tin dự báo của cảm xúc và câu chuyện trong tin tức tiếng Anh đối với lợi suất, biến động thực hiện và khối lượng giao dịch của năm tiền mã hóa giai đoạn 2023–2026. Từ 142.646 tin, nghiên cứu xây dựng chỉ số ngày bằng hai từ điển tài chính, FinBERT và phân loại câu chuyện, với mỗi tin gán theo giờ công bố hợp lệ hoặc giờ xuất hiện đầu tiên. Nghiên cứu dùng 300 nhãn độc lập, hồi quy HAC, sự kiện theo giờ, kiểm định Granger và dự báo ngoài mẫu. FinBERT phân biệt tin tốt và xấu tốt hơn hai từ điển (AUC 0,894 so với 0,718 và 0,726). Sau hiệu chỉnh kiểm định bội, chưa đủ bằng chứng về lợi suất bất thường có hướng (MDE 2,8 bp trong 4 giờ), nhưng khối lượng bất thường tăng quanh tin. Lợi suất dẫn trước cảm xúc ở cả 05 tài sản theo nghĩa Granger; chiều ngược lại và lợi ích dự báo ngoài mẫu của văn bản chưa có ý nghĩa. Kết quả chưa ủng hộ dùng cảm xúc tin tức để dự báo lợi suất hằng ngày. Do GKG chỉ cung cấp một lô mỗi giờ và rất ít giờ đăng được xác minh, quan hệ dẫn trước cần diễn giải thận trọng, không chứng minh nhân quả.
+Nghiên cứu kiểm định thông tin dự báo của cảm xúc và câu chuyện trong tin tức tiếng Anh đối với lợi suất, biến động thực hiện và khối lượng giao dịch của năm tiền mã hóa giai đoạn 2023–2026. Từ 141.692 tin, nghiên cứu xây dựng chỉ số ngày bằng hai từ điển tài chính, FinBERT và phân loại câu chuyện, với mỗi tin gán theo giờ công bố hợp lệ hoặc giờ xuất hiện đầu tiên. Nghiên cứu dùng 300 nhãn độc lập, hồi quy HAC, sự kiện theo giờ, kiểm định Granger và dự báo ngoài mẫu. FinBERT phân biệt tin tốt và xấu tốt hơn hai từ điển (AUC 0,894 so với 0,718 và 0,726). Sau hiệu chỉnh kiểm định bội, chưa đủ bằng chứng về lợi suất bất thường có hướng (MDE 2,8 bp trong 4 giờ), nhưng khối lượng bất thường tăng quanh tin. Lợi suất dẫn trước cảm xúc ở cả 05 tài sản theo nghĩa Granger; chiều ngược lại và lợi ích dự báo ngoài mẫu của văn bản chưa có ý nghĩa. Kết quả chưa ủng hộ dùng cảm xúc tin tức để dự báo lợi suất hằng ngày. Do GKG chỉ cung cấp một lô mỗi giờ và rất ít giờ đăng được xác minh, quan hệ dẫn trước cần diễn giải thận trọng, không chứng minh nhân quả.
 
 ## ABSTRACT
 
-This study tests whether sentiment and narratives in English-language news add predictive information for returns, realized volatility, and trading volume of BTC, ETH, SOL, BNB, and XRP in 2023–2026. From 142,646 articles, it constructs daily indices using two financial dictionaries, FinBERT, and narrative classification, dating each article by a valid publication time or its first observed time. The analysis uses 300 independently labeled headlines, HAC predictive regressions, hourly event studies, Granger tests, and out-of-sample forecasts. FinBERT distinguishes positive from negative headlines better than both dictionaries (AUC 0.894 versus 0.718 and 0.726). After multiple-testing correction, the evidence for directional abnormal returns is insufficient (the minimum detectable four-hour effect is 2.8 bp), although abnormal trading volume rises around news arrivals. Returns Granger-predict sentiment for all five assets; the reverse direction and out-of-sample forecast gains from text are not statistically significant. The results do not support daily news sentiment as a reliable return forecast signal. Because GKG provides only one batch per hour and very few publication times can be verified, predictive lead-lag relations require caution and do not establish causality.
+This study tests whether sentiment and narratives in English-language news add predictive information for returns, realized volatility, and trading volume of BTC, ETH, SOL, BNB, and XRP in 2023–2026. From 141,692 articles, it constructs daily indices using two financial dictionaries, FinBERT, and narrative classification, dating each article by a valid publication time or its first observed time. The analysis uses 300 independently labeled headlines, HAC predictive regressions, hourly event studies, Granger tests, and out-of-sample forecasts. FinBERT distinguishes positive from negative headlines better than both dictionaries (AUC 0.894 versus 0.718 and 0.726). After multiple-testing correction, the evidence for directional abnormal returns is insufficient (the minimum detectable four-hour effect is 2.8 bp), although abnormal trading volume rises around news arrivals. Returns Granger-predict sentiment for all five assets; the reverse direction and out-of-sample forecast gains from text are not statistically significant. The results do not support daily news sentiment as a reliable return forecast signal. Because GKG provides only one batch per hour and very few publication times can be verified, predictive lead-lag relations require caution and do not establish causality.
 
 ## 1. Giới thiệu
 
@@ -152,36 +152,36 @@ Trong đó ȳ_t là trung bình lịch sử của biến mục tiêu tại thờ
 | Biến động thực hiện RV (×10⁴) | 6.755 | 12,348 | 24,341 | 0,096 | 948,512 |
 | Log khối lượng USD | 6.760 | 19,859 | 1,223 | 16,346 | 23,571 |
 | **Panel B. Biến văn bản (tài sản - ngày có tin)** |  |  |  |  |  |
-| Log số tin trong ngày | 6.760 | 2,142 | 1,338 | 0,000 | 5,919 |
-| Cảm xúc FinBERT (Sent) | 6.760 | 0,1088 | 0,2859 | −0,9663 | 0,9347 |
-| Cảm xúc Loughran - McDonald | 6.760 | −0,0213 | 0,2646 | −1,0000 | 1,0000 |
-| Cảm xúc Harvard IV-4 | 6.760 | 0,1102 | 0,3256 | −1,0000 | 1,0000 |
-| Tin xấu (NegSent) | 6.760 | 0,1506 | 0,1587 | 0,0000 | 0,9663 |
-| Tin tốt (PosSent) | 6.760 | 0,2594 | 0,1785 | 0,0000 | 0,9347 |
-| Bất đồng Antweiler - Frank | 6.017 | 0,6017 | 0,4478 | 0,0000 | 1,0000 |
-| Độ lệch chuẩn cảm xúc trong ngày | 6.011 | 0,4843 | 0,1696 | 0,0007 | 1,3406 |
-| Chú ý: Quy định pháp lý | 6.760 | 0,0219 | 0,0625 | 0,0000 | 1,0000 |
-| Chú ý: ETF và tổ chức | 6.760 | 0,2631 | 0,2425 | 0,0000 | 1,0000 |
-| Chú ý: An ninh và tấn công | 6.760 | 0,0499 | 0,1151 | 0,0000 | 1,0000 |
-| Chú ý: Stablecoin | 6.760 | 0,0104 | 0,0517 | 0,0000 | 1,0000 |
-| Chú ý: DeFi | 6.760 | 0,0076 | 0,0543 | 0,0000 | 1,0000 |
-| Chú ý: Token AI | 6.760 | 0,0384 | 0,0990 | 0,0000 | 1,0000 |
-| Chú ý: Vĩ mô và tiền tệ | 6.760 | 0,0157 | 0,0698 | 0,0000 | 1,0000 |
-| Chú ý: Giá và đầu cơ | 6.760 | 0,2672 | 0,2354 | 0,0000 | 1,0000 |
+| Log số tin trong ngày | 6.760 | 2,150 | 1,343 | 0,000 | 5,916 |
+| Cảm xúc FinBERT (Sent) | 6.760 | 0,1096 | 0,2859 | −0,9663 | 0,9347 |
+| Cảm xúc Loughran - McDonald | 6.760 | −0,0211 | 0,2638 | −1,0000 | 1,0000 |
+| Cảm xúc Harvard IV-4 | 6.760 | 0,1109 | 0,3241 | −1,0000 | 1,0000 |
+| Tin xấu (NegSent) | 6.760 | 0,1509 | 0,1583 | 0,0000 | 0,9663 |
+| Tin tốt (PosSent) | 6.760 | 0,2605 | 0,1786 | 0,0000 | 0,9347 |
+| Bất đồng Antweiler - Frank | 6.027 | 0,6037 | 0,4473 | 0,0000 | 1,0000 |
+| Độ lệch chuẩn cảm xúc trong ngày | 6.015 | 0,4857 | 0,1696 | 0,0007 | 1,3406 |
+| Chú ý: Quy định pháp lý | 6.760 | 0,0219 | 0,0621 | 0,0000 | 1,0000 |
+| Chú ý: ETF và tổ chức | 6.760 | 0,2656 | 0,2437 | 0,0000 | 1,0000 |
+| Chú ý: An ninh và tấn công | 6.760 | 0,0505 | 0,1157 | 0,0000 | 1,0000 |
+| Chú ý: Stablecoin | 6.760 | 0,0105 | 0,0518 | 0,0000 | 1,0000 |
+| Chú ý: DeFi | 6.760 | 0,0076 | 0,0548 | 0,0000 | 1,0000 |
+| Chú ý: Token AI | 6.760 | 0,0388 | 0,0994 | 0,0000 | 1,0000 |
+| Chú ý: Vĩ mô và tiền tệ | 6.760 | 0,0158 | 0,0698 | 0,0000 | 1,0000 |
+| Chú ý: Giá và đầu cơ | 6.760 | 0,2698 | 0,2372 | 0,0000 | 1,0000 |
 | UCRY Policy (chỉ số) | 3.685 | 105,07 | 6,67 | 100,90 | 131,04 |
 | UCRY Price (chỉ số) | 3.685 | 105,84 | 4,87 | 101,74 | 123,06 |
 | **Panel C. Mẫu sự kiện theo giờ (cặp tin - tài sản)** |  |  |  |  |  |
-| Điểm FinBERT của tin | 148.066 | 0,0435 | 0,5189 | −0,9692 | 0,9445 |
-| Điểm Loughran - McDonald của tin | 150.160 | −0,0761 | 0,5434 | −1,0000 | 1,0000 |
-| CAR 4 giờ [0, 3] (%) | 150.089 | −0,010 | 1,133 | −14,599 | 27,000 |
-| Độ lớn lợi suất bất thường 4 giờ (%) | 150.089 | 0,188 | 1,210 | −5,557 | 29,722 |
-| Khối lượng bất thường 4 giờ (log) | 150.089 | 0,163 | 0,644 | −6,094 | 4,249 |
+| Điểm FinBERT của tin | 147.110 | 0,0435 | 0,5197 | −0,9692 | 0,9445 |
+| Điểm Loughran - McDonald của tin | 149.204 | −0,0762 | 0,5438 | −1,0000 | 1,0000 |
+| CAR 4 giờ [0, 3] (%) | 149.134 | −0,010 | 1,133 | −14,599 | 27,000 |
+| Độ lớn lợi suất bất thường 4 giờ (%) | 149.134 | 0,188 | 1,211 | −5,557 | 29,722 |
+| Khối lượng bất thường 4 giờ (log) | 149.134 | 0,162 | 0,644 | −6,094 | 4,249 |
 
 *Ghi chú.* Panel A và B tính trên các quan sát tài sản - ngày có tin trong giai đoạn 01/2023 - 09/2026; Panel C tính trên các cặp tin - tài sản dùng cho phân tích sự kiện. RV nhân với 10⁴. Tính toán của nhóm tác giả.
 
 ## 4. Kết quả nghiên cứu và thảo luận
 
-Trước khi trình bày kết quả theo từng câu hỏi nghiên cứu, cần xem xét độ phủ của dữ liệu. Tính đến thời điểm lập bản này, kho tin có 1.352 trong 1.369 ngày có ít nhất một tin (98,8%), gồm 142.646 tin tiếng Anh canonical và 150.160 cặp tin - tài sản dùng cho phân tích sự kiện. Bảng 3 cho thấy số ngày có tin gắn mã của từng tài sản và số ngày dùng được cho mô hình.
+Trước khi trình bày kết quả theo từng câu hỏi nghiên cứu, cần xem xét độ phủ của dữ liệu. Tính đến thời điểm lập bản này, kho tin có 1.352 trong 1.369 ngày có ít nhất một tin (98,8%), gồm 141.692 tin tiếng Anh canonical và 149.204 cặp tin - tài sản dùng cho phân tích sự kiện. Bảng 3 cho thấy số ngày có tin gắn mã của từng tài sản và số ngày dùng được cho mô hình.
 
 **Bảng 3**
 
@@ -190,14 +190,14 @@ Trước khi trình bày kết quả theo từng câu hỏi nghiên cứu, cần
 | Tài sản | Ngày lịch | Ngày có tin gắn mã | Tỷ lệ (%) | Ngày dùng cho mô hình | Trong đó dùng chỉ số chung | Huấn luyện | Kiểm tra | Ngoài mẫu |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | BTC | 1.369 | 1.351 | 98,7 | 1.344 | 1 | 890 | 182 | 272 |
-| ETH | 1.369 | 1.321 | 96,5 | 1.253 | 31 | 838 | 173 | 242 |
+| ETH | 1.369 | 1.320 | 96,4 | 1.252 | 32 | 838 | 173 | 241 |
 | SOL | 1.369 | 1.212 | 88,5 | 1.035 | 140 | 716 | 148 | 171 |
-| BNB | 1.369 | 801 | 58,5 | 866 | 551 | 556 | 121 | 189 |
+| BNB | 1.369 | 779 | 56,9 | 876 | 573 | 563 | 122 | 191 |
 | XRP | 1.369 | 1.272 | 92,9 | 1.179 | 80 | 784 | 177 | 218 |
 
 *Ghi chú.* "Ngày có tin gắn mã" là số ngày có ít nhất một tin nhắc đến tài sản. Khi ngày không có tin gắn mã nhưng kho tin chung có tin, mô hình dùng chỉ số tính trên toàn thị trường làm tín hiệu thay thế; cột "Trong đó dùng chỉ số chung" là số ngày như vậy. Ngày không có tin nào vẫn là dữ liệu thiếu. Tính toán của nhóm tác giả.
 
-Bảng 3 có nghĩa là với kho tin đầy đủ, BTC, ETH và XRP có tin gắn mã ở trên 90% số ngày, nên chỉ số của các tài sản này phản ánh tin riêng về chúng. Ngược lại, BNB chỉ có tin gắn mã ở 58,5% số ngày và phần lớn ngày dùng cho mô hình phải lấy chỉ số chung của thị trường, nên ước lượng cho BNB không thể diễn giải như tác động riêng của tin về BNB. Điều này được lý giải do tin được gắn mã bằng cách tìm tên hoặc ký hiệu tài sản trong tiêu đề, nên tài sản ít được báo chí nhắc đến xuất hiện trong tiêu đề ít thường xuyên hơn.
+Bảng 3 có nghĩa là với kho tin đầy đủ, BTC, ETH và XRP có tin gắn mã ở trên 90% số ngày, nên chỉ số của các tài sản này phản ánh tin riêng về chúng. Ngược lại, BNB chỉ có tin gắn mã ở 56,9% số ngày và phần lớn ngày dùng cho mô hình phải lấy chỉ số chung của thị trường, nên ước lượng cho BNB không thể diễn giải như tác động riêng của tin về BNB. Điều này được lý giải do tin được gắn mã bằng cách tìm tên hoặc ký hiệu tài sản trong tiêu đề, nên tài sản ít được báo chí nhắc đến xuất hiện trong tiêu đề ít thường xuyên hơn.
 
 Kết quả đầu tiên liên quan đến chất lượng của dữ liệu thời gian, vì mọi kết quả sau đó phụ thuộc vào việc tin được gán đúng ngày. Bảng 4 so sánh các đồng hồ dữ liệu.
 
@@ -251,27 +251,27 @@ Tiếp theo, RQ1 cũng hỏi liệu cảm xúc đo bằng mô hình chuyển đ�
 | Tài sản | Loughran - McDonald | Harvard IV-4 | FinBERT |
 |---|---:|---:|---:|
 | **Panel A. Lợi suất log ngày t + 1** |  |  |  |
-| BTC | −0,00042 (0,00548) | 0,00651 (0,00478) | 0,00328 (0,00676) |
-| ETH | 0,00269 (0,00622) | 0,00454 (0,00481) | 0,00639 (0,00608) |
-| SOL | −0,00624 (0,00622) | −0,00041 (0,00506) | 0,00890 (0,00634) |
-| BNB | −0,00239 (0,00529) | 0,00751** (0,00345) | 0,01037** (0,00456) |
-| XRP | −0,00563 (0,00546) | 0,00328 (0,00530) | −0,00304 (0,00798) |
+| BTC | −0,00045 (0,00549) | 0,00645 (0,00479) | 0,00329 (0,00676) |
+| ETH | 0,00152 (0,00619) | 0,00380 (0,00478) | 0,00603 (0,00597) |
+| SOL | −0,00624 (0,00623) | −0,00047 (0,00506) | 0,00891 (0,00634) |
+| BNB | −0,00284 (0,00541) | 0,00811** (0,00359) | 0,01000** (0,00447) |
+| XRP | −0,00564 (0,00546) | 0,00328 (0,00530) | −0,00305 (0,00798) |
 | **Panel B. Biến động thực hiện RV ngày t + 1** |  |  |  |
-| BTC | 0,00034* (0,00019) | 0,00005 (0,00013) | 0,00000 (0,00020) |
-| ETH | 0,00018 (0,00026) | 0,00036* (0,00019) | 0,00056* (0,00031) |
-| SOL | −0,00108*** (0,00036) | −0,00067** (0,00029) | −0,00026 (0,00030) |
-| BNB | −0,00029 (0,00021) | 0,00024 (0,00018) | −0,00002 (0,00018) |
+| BTC | 0,00035* (0,00019) | 0,00005 (0,00013) | 0,00000 (0,00020) |
+| ETH | 0,00018 (0,00026) | 0,00033* (0,00019) | 0,00055* (0,00031) |
+| SOL | −0,00109*** (0,00036) | −0,00067** (0,00029) | −0,00026 (0,00030) |
+| BNB | −0,00026 (0,00021) | 0,00019 (0,00018) | 0,00003 (0,00018) |
 | XRP | −0,00071 (0,00050) | −0,00005 (0,00052) | −0,00147 (0,00118) |
 | **Panel C. Log khối lượng ngày t + 1** |  |  |  |
-| BTC | 0,30546** (0,13077) | 0,10663 (0,10495) | 0,26038** (0,11963) |
-| ETH | 0,13061 (0,08194) | 0,07246 (0,06176) | 0,19400*** (0,07444) |
-| SOL | −0,01337 (0,06231) | −0,10448* (0,05439) | −0,01366 (0,06526) |
-| BNB | −0,10293 (0,08584) | 0,12398 (0,07827) | −0,06547 (0,07330) |
-| XRP | −0,03243 (0,06965) | −0,03586 (0,05825) | −0,08161 (0,07666) |
+| BTC | 0,30676** (0,13092) | 0,10754 (0,10508) | 0,26055** (0,11965) |
+| ETH | 0,13838* (0,08101) | 0,07476 (0,06257) | 0,19508*** (0,07388) |
+| SOL | −0,01314 (0,06235) | −0,10456* (0,05452) | −0,01245 (0,06535) |
+| BNB | −0,09224 (0,08811) | 0,13073* (0,07810) | −0,02776 (0,07294) |
+| XRP | −0,03205 (0,06971) | −0,03593 (0,05827) | −0,08184 (0,07672) |
 
 *Ghi chú.* Hệ số của biến cảm xúc trong phương trình (8) với h = 1, sai số chuẩn Newey - West trong ngoặc. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10% theo p-value chưa hiệu chỉnh. Mẫu là các ngày trong kỳ huấn luyện và kiểm tra. Tính toán của nhóm tác giả.
 
-Trong tổng số 45 hệ số cho mỗi thước đo (05 tài sản, 03 biến mục tiêu và 03 độ trễ), có 7 hệ số của FinBERT, 5 hệ số của Loughran - McDonald và 6 hệ số của Harvard IV-4 đạt mức ý nghĩa 10% khi chưa hiệu chỉnh, trong khi nếu không có mối liên hệ nào thì số hệ số kỳ vọng ở mức này chỉ khoảng 4,5. Sau khi hiệu chỉnh Holm, còn 0 hệ số đạt mức 10%. Điều này có nghĩa là nghiên cứu chưa tìm thấy bằng chứng có ý nghĩa thống kê cho thấy cảm xúc của ngày t dự báo lợi suất, biến động hay khối lượng của các ngày tiếp theo khi đã kiểm soát các biến thị trường. Điều này được lý giải do phần lớn phương sai của biến động và khối lượng đã được giải thích bởi giá trị trễ của chính chúng, và thị trường tiền mã hóa phản ứng nhanh với thông tin công khai theo giả thuyết thị trường hiệu quả (Fama, 1970), điều mà Gür và Ünal (2026) cũng ghi nhận khi giá trễ giải thích phần lớn biến động giá Bitcoin. Về so sánh giữa các thước đo, FinBERT có 7 hệ số đạt mức 10% so với 5 và 6 của hai từ điển, một chênh lệch nhỏ so với mức nhiễu mẫu, nên hồi quy dự báo chưa đủ để xếp hạng các thước đo và RQ1 chủ yếu dựa vào kết quả ở Bảng 5.
+Trong tổng số 45 hệ số cho mỗi thước đo (05 tài sản, 03 biến mục tiêu và 03 độ trễ), có 7 hệ số của FinBERT, 6 hệ số của Loughran - McDonald và 7 hệ số của Harvard IV-4 đạt mức ý nghĩa 10% khi chưa hiệu chỉnh, trong khi nếu không có mối liên hệ nào thì số hệ số kỳ vọng ở mức này chỉ khoảng 4,5. Sau khi hiệu chỉnh Holm, còn 0 hệ số đạt mức 10%. Điều này có nghĩa là nghiên cứu chưa tìm thấy bằng chứng có ý nghĩa thống kê cho thấy cảm xúc của ngày t dự báo lợi suất, biến động hay khối lượng của các ngày tiếp theo khi đã kiểm soát các biến thị trường. Điều này được lý giải do phần lớn phương sai của biến động và khối lượng đã được giải thích bởi giá trị trễ của chính chúng, và thị trường tiền mã hóa phản ứng nhanh với thông tin công khai theo giả thuyết thị trường hiệu quả (Fama, 1970), điều mà Gür và Ünal (2026) cũng ghi nhận khi giá trễ giải thích phần lớn biến động giá Bitcoin. Về so sánh giữa các thước đo, FinBERT có 7 hệ số đạt mức 10% so với 6 và 7 của hai từ điển, một chênh lệch nhỏ so với mức nhiễu mẫu, nên hồi quy dự báo chưa đủ để xếp hạng các thước đo và RQ1 chủ yếu dựa vào kết quả ở Bảng 5.
 
 Đối với RQ3, nghiên cứu xét phản ứng của lợi suất, độ lớn lợi suất và khối lượng giao dịch quanh thời điểm công bố theo từng câu chuyện thị trường. Bảng 7 trình bày phản ứng của toàn bộ tin theo từng cửa sổ (Panel A) và theo từng câu chuyện trong 4 giờ sau tin (Panel B).
 
@@ -282,24 +282,24 @@ Trong tổng số 45 hệ số cho mỗi thước đo (05 tài sản, 03 biến 
 | Nhóm tin | Cửa sổ | Số ngày | CAR (%) | MDE của CAR (bp) | Độ lớn lợi suất bất thường (%) | Khối lượng bất thường (log) | p Holm nhỏ nhất |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **Panel A. Toàn bộ tin** |  |  |  |  |  |  |  |
-| Toàn bộ | 1 giờ [0, 0] | 1.363 | 0,001 | 0,9 | 0,023*** | 0,067*** | < 0,001 |
-| Toàn bộ | 4 giờ [0, 3] | 1.363 | −0,008 | 2,8 | 0,069*** | 0,042*** | 0,011 |
+| Toàn bộ | 1 giờ [0, 0] | 1.363 | 0,001 | 0,9 | 0,022*** | 0,066*** | < 0,001 |
+| Toàn bộ | 4 giờ [0, 3] | 1.363 | −0,007 | 2,8 | 0,069*** | 0,042*** | 0,011 |
 | Toàn bộ | 24 giờ [0, 23] | 1.363 | −0,024 | 14,4 | 0,036 | 0,003 | 1,000 |
 | Toàn bộ | Trước tin [-4, -1] | 1.363 | −0,002 | 2,8 | 0,076*** | 0,074*** | < 0,001 |
 | **Panel B. Theo câu chuyện thị trường, 4 giờ** |  |  |  |  |  |  |  |
-| Quy định pháp lý | 4 giờ [0, 3] | 1.333 | −0,003 | 4,0 | 0,042* | 0,022 | 1,000 |
-| ETF và tổ chức | 4 giờ [0, 3] | 1.352 | −0,008 | 3,0 | 0,066*** | 0,045*** | 0,626 |
-| An ninh và tấn công | 4 giờ [0, 3] | 1.350 | 0,003 | 3,8 | 0,062*** | 0,036** | 0,589 |
-| Stablecoin | 4 giờ [0, 3] | 1.105 | −0,014 | 6,5 | 0,084*** | 0,081*** | 0,005 |
-| DeFi | 4 giờ [0, 3] | 769 | 0,000 | 9,5 | 0,169*** | 0,141*** | < 0,001 |
-| Token AI | 4 giờ [0, 3] | 1.325 | −0,006 | 4,1 | 0,090*** | 0,058*** | 0,030 |
-| Vĩ mô và tiền tệ | 4 giờ [0, 3] | 1.131 | 0,004 | 6,0 | 0,117*** | 0,104*** | < 0,001 |
-| Giá và đầu cơ | 4 giờ [0, 3] | 1.348 | −0,010 | 3,3 | 0,068*** | 0,048*** | 0,255 |
-| Nhóm khác | 4 giờ [0, 3] | 1.357 | −0,003 | 3,1 | 0,087*** | 0,047*** | 0,246 |
+| Quy định pháp lý | 4 giờ [0, 3] | 1.330 | 0,002 | 4,0 | 0,036* | 0,020 | 1,000 |
+| ETF và tổ chức | 4 giờ [0, 3] | 1.352 | −0,008 | 3,0 | 0,067*** | 0,045*** | 0,614 |
+| An ninh và tấn công | 4 giờ [0, 3] | 1.350 | 0,003 | 3,8 | 0,062*** | 0,037** | 0,592 |
+| Stablecoin | 4 giờ [0, 3] | 1.104 | −0,013 | 6,5 | 0,084*** | 0,081*** | 0,006 |
+| DeFi | 4 giờ [0, 3] | 768 | −0,001 | 9,5 | 0,168*** | 0,140*** | < 0,001 |
+| Token AI | 4 giờ [0, 3] | 1.324 | −0,006 | 4,2 | 0,093*** | 0,058*** | 0,026 |
+| Vĩ mô và tiền tệ | 4 giờ [0, 3] | 1.131 | 0,004 | 6,1 | 0,117*** | 0,104*** | < 0,001 |
+| Giá và đầu cơ | 4 giờ [0, 3] | 1.348 | −0,010 | 3,3 | 0,068*** | 0,048*** | 0,253 |
+| Nhóm khác | 4 giờ [0, 3] | 1.357 | −0,001 | 3,1 | 0,087*** | 0,047*** | 0,234 |
 
 *Ghi chú.* Cửa sổ tính theo số nến giờ kể từ T_0. CAR và độ lớn lợi suất bất thường tính bằng điểm phần trăm; MDE của CAR tính bằng điểm cơ bản (bp) của lợi suất log, bằng 2,802 lần sai số chuẩn HAC; khối lượng bất thường là chênh lệch logarit khối lượng USD so với trung bình 144 giờ trước tin. Số ngày là số ngày có sự kiện. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10% theo p-value HAC chưa hiệu chỉnh; cột cuối là p-value Holm nhỏ nhất trong ba chỉ tiêu, trong họ 09 kiểm định chính ở Panel A và trong họ các phân tích phụ ở cửa sổ trước tin và Panel B. Tính toán của nhóm tác giả.
 
-Trên toàn bộ 150.160 cặp tin - tài sản, CAR trung bình trong 4 giờ sau tin là −0,008 điểm phần trăm (p Holm = 1,000), với MDE là 2,8 bp và khoảng tin cậy bootstrap 95% là [−2,8; 1,3] bp; CAR 1 giờ và 24 giờ cũng không có ý nghĩa sau hiệu chỉnh (MDE lần lượt 0,9 bp và 14,4 bp). Điều này có nghĩa là nghiên cứu không đủ bằng chứng về phản ứng giá có hướng sau tin; với cỡ mẫu hiện có, kiểm định chỉ đủ độ mạnh để phát hiện phản ứng trung bình trong 4 giờ từ khoảng 2,8 bp trở lên, nên không thể loại trừ các phản ứng nhỏ hơn mức này. Ngược lại, độ lớn lợi suất bất thường và khối lượng giao dịch bất thường tăng có ý nghĩa sau hiệu chỉnh Holm trong giờ đầu và trong 4 giờ sau tin (khối lượng 4 giờ 0,042 log điểm, p Holm = 0,027), nhưng không còn ý nghĩa sau 24 giờ. Ở Panel B, không câu chuyện nào có CAR khác 0 có ý nghĩa, trong khi tin về DeFi, vĩ mô và tiền tệ, stablecoin có khối lượng bất thường 4 giờ lần lượt 0,141, 0,104 và 0,081 log điểm, đạt ý nghĩa sau hiệu chỉnh Holm và cao hơn các nhóm tin phổ biến như quy định pháp lý (0,022) hay ETF và nhà đầu tư tổ chức (0,045). Điều này có nghĩa là câu chuyện thị trường không quyết định hướng giá sau tin nhưng gắn với mức độ hoạt động giao dịch khác nhau, trong đó các chủ đề chuyên biệt và ít xuất hiện kéo theo khối lượng giao dịch bất thường lớn hơn. Điều này có thể được lý giải do các chủ đề này xuất hiện thưa nên mỗi tin mang nhiều thông tin mới hơn, trong khi tin về quy định hay ETF xuất hiện dày đặc nên phản ứng riêng của từng tin bị pha loãng. Kết quả về giá khác với Auer và Claessens (2018) vốn ghi nhận phản ứng lớn đối với các tin pháp lý, nhưng mẫu của họ là 151 tin được chọn lọc, còn nghiên cứu này dùng toàn bộ dòng tin tự động. Trong mô hình hồi quy theo ngày, sự chú ý đến các câu chuyện thị trường có 45 trong 315 hệ số đạt mức 10% trước hiệu chỉnh, so với khoảng 31,5 hệ số kỳ vọng nếu không có quan hệ nào, và 0 hệ số đạt mức này sau hiệu chỉnh Holm. Do đó, ở tần suất ngày, nghiên cứu chưa thể xếp hạng các câu chuyện theo mức liên hệ với lợi suất, biến động và khối lượng, khác với Walker (2024) vốn ghi nhận câu chuyện về tội phạm đi kèm lợi suất tuần sau trong một giai đoạn nhất định.
+Trên toàn bộ 149.204 cặp tin - tài sản, CAR trung bình trong 4 giờ sau tin là −0,007 điểm phần trăm (p Holm = 1,000), với MDE là 2,8 bp và khoảng tin cậy bootstrap 95% là [−2,7; 1,4] bp; CAR 1 giờ và 24 giờ cũng không có ý nghĩa sau hiệu chỉnh (MDE lần lượt 0,9 bp và 14,4 bp). Điều này có nghĩa là nghiên cứu không đủ bằng chứng về phản ứng giá có hướng sau tin; với cỡ mẫu hiện có, kiểm định chỉ đủ độ mạnh để phát hiện phản ứng trung bình trong 4 giờ từ khoảng 2,8 bp trở lên, nên không thể loại trừ các phản ứng nhỏ hơn mức này. Ngược lại, độ lớn lợi suất bất thường và khối lượng giao dịch bất thường tăng có ý nghĩa sau hiệu chỉnh Holm trong giờ đầu và trong 4 giờ sau tin (khối lượng 4 giờ 0,042 log điểm, p Holm = 0,029), nhưng không còn ý nghĩa sau 24 giờ. Ở Panel B, không câu chuyện nào có CAR khác 0 có ý nghĩa, trong khi tin về DeFi, vĩ mô và tiền tệ, stablecoin có khối lượng bất thường 4 giờ lần lượt 0,140, 0,104 và 0,081 log điểm, đạt ý nghĩa sau hiệu chỉnh Holm và cao hơn các nhóm tin phổ biến như quy định pháp lý (0,020) hay ETF và nhà đầu tư tổ chức (0,045). Điều này có nghĩa là câu chuyện thị trường không quyết định hướng giá sau tin nhưng gắn với mức độ hoạt động giao dịch khác nhau, trong đó các chủ đề chuyên biệt và ít xuất hiện kéo theo khối lượng giao dịch bất thường lớn hơn. Điều này có thể được lý giải do các chủ đề này xuất hiện thưa nên mỗi tin mang nhiều thông tin mới hơn, trong khi tin về quy định hay ETF xuất hiện dày đặc nên phản ứng riêng của từng tin bị pha loãng. Kết quả về giá khác với Auer và Claessens (2018) vốn ghi nhận phản ứng lớn đối với các tin pháp lý, nhưng mẫu của họ là 151 tin được chọn lọc, còn nghiên cứu này dùng toàn bộ dòng tin tự động. Trong mô hình hồi quy theo ngày, sự chú ý đến các câu chuyện thị trường có 47 trong 315 hệ số đạt mức 10% trước hiệu chỉnh, so với khoảng 31,5 hệ số kỳ vọng nếu không có quan hệ nào, và 0 hệ số đạt mức này sau hiệu chỉnh Holm. Do đó, ở tần suất ngày, nghiên cứu chưa thể xếp hạng các câu chuyện theo mức liên hệ với lợi suất, biến động và khối lượng, khác với Walker (2024) vốn ghi nhận câu chuyện về tội phạm đi kèm lợi suất tuần sau trong một giai đoạn nhất định.
 
 Tiếp theo, đối với RQ2, nghiên cứu kiểm định tính bất đối xứng theo hai cách. Bảng 8 trình bày kết quả kiểm định Wald trên hồi quy theo ngày (phương trình (9) và (10)), còn Bảng 9 trình bày chênh lệch phản ứng quanh tin giữa nhóm tin xấu và nhóm tin tốt.
 
@@ -309,21 +309,21 @@ Tiếp theo, đối với RQ2, nghiên cứu kiểm định tính bất đối x
 
 | Tài sản | Độ trễ h (ngày) | β⁻ | β⁺ | Số quan sát | W | p | p Holm |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BTC | 1 | −0,00126 | −0,00108 | 1.072 | 0,152 | 0,696 | 1,000 |
-| ETH | 1 | 0,00066 | 0,00139 | 1.011 | 3,049 | 0,081* | 1,000 |
-| SOL | 1 | 0,00064 | 0,00004 | 864 | 0,522 | 0,470 | 1,000 |
-| BNB | 1 | 0,00007 | −0,00004 | 677 | 0,087 | 0,767 | 1,000 |
-| XRP | 1 | 0,00233 | −0,00083 | 961 | 0,957 | 0,328 | 1,000 |
-| BTC | 3 | 0,00053 | 0,00055 | 1.070 | 0,001 | 0,972 | 1,000 |
-| ETH | 3 | −0,00108 | −0,00015 | 1.009 | 3,267 | 0,071* | 0,990 |
-| SOL | 3 | 0,00408 | 0,00102 | 861 | 6,498 | 0,011** | 0,162 |
-| BNB | 3 | −0,00023 | −0,00028 | 675 | 0,033 | 0,855 | 1,000 |
-| XRP | 3 | −0,00192 | −0,00199 | 959 | 0,008 | 0,927 | 1,000 |
-| BTC | 7 | −0,00059 | −0,00089 | 1.066 | 0,494 | 0,482 | 1,000 |
-| ETH | 7 | 0,00100 | 0,00038 | 1.005 | 0,947 | 0,330 | 1,000 |
-| SOL | 7 | 0,00133 | 0,00045 | 860 | 1,127 | 0,288 | 1,000 |
-| BNB | 7 | 0,00098 | 0,00104 | 673 | 0,019 | 0,889 | 1,000 |
-| XRP | 7 | −0,00095 | −0,00071 | 956 | 0,030 | 0,863 | 1,000 |
+| BTC | 1 | −0,00127 | −0,00109 | 1.072 | 0,159 | 0,690 | 1,000 |
+| ETH | 1 | 0,00062 | 0,00135 | 1.011 | 3,156 | 0,076* | 1,000 |
+| SOL | 1 | 0,00065 | 0,00004 | 864 | 0,527 | 0,468 | 1,000 |
+| BNB | 1 | −0,00013 | −0,00012 | 685 | 0,000 | 0,986 | 1,000 |
+| XRP | 1 | 0,00233 | −0,00083 | 961 | 0,959 | 0,327 | 1,000 |
+| BTC | 3 | 0,00053 | 0,00055 | 1.070 | 0,001 | 0,973 | 1,000 |
+| ETH | 3 | −0,00103 | −0,00019 | 1.009 | 2,788 | 0,095* | 1,000 |
+| SOL | 3 | 0,00408 | 0,00102 | 861 | 6,505 | 0,011** | 0,161 |
+| BNB | 3 | −0,00030 | −0,00013 | 683 | 0,285 | 0,593 | 1,000 |
+| XRP | 3 | −0,00192 | −0,00199 | 959 | 0,009 | 0,925 | 1,000 |
+| BTC | 7 | −0,00057 | −0,00088 | 1.066 | 0,520 | 0,471 | 1,000 |
+| ETH | 7 | 0,00102 | 0,00038 | 1.005 | 1,004 | 0,316 | 1,000 |
+| SOL | 7 | 0,00140 | 0,00047 | 860 | 1,202 | 0,273 | 1,000 |
+| BNB | 7 | 0,00095 | 0,00110 | 681 | 0,139 | 0,709 | 1,000 |
+| XRP | 7 | −0,00093 | −0,00070 | 956 | 0,027 | 0,870 | 1,000 |
 
 *Ghi chú.* β⁻ và β⁺ là hệ số của NegSent và PosSent trong phương trình (9) với biến phụ thuộc là RV; W là thống kê Wald của giả thuyết β⁻ = β⁺ với phân phối χ²(1). ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10% theo p-value chưa hiệu chỉnh; cột cuối là p-value đã hiệu chỉnh Holm. Tính toán của nhóm tác giả.
 
@@ -333,28 +333,28 @@ Tiếp theo, đối với RQ2, nghiên cứu kiểm định tính bất đối x
 
 | Thước đo cảm xúc | Cửa sổ (giờ) | Chỉ tiêu | Số ngày | Tin xấu | Tin tốt | Chênh lệch | p Holm |
 |---|---|---|---:|---:|---:|---:|---:|
-| FinBERT | 1 giờ | CAR (%) | 1.352 | 0,004 | −0,001 | 0,005 | 1,000 |
-| FinBERT | 1 giờ | Độ lớn lợi suất (%) | 1.352 | 0,015 | 0,025 | −0,010*** | 0,019 |
+| FinBERT | 1 giờ | CAR (%) | 1.352 | 0,004 | −0,001 | 0,006 | 1,000 |
+| FinBERT | 1 giờ | Độ lớn lợi suất (%) | 1.352 | 0,015 | 0,025 | −0,010*** | 0,029 |
 | FinBERT | 1 giờ | Khối lượng (log) | 1.352 | 0,049 | 0,076 | −0,027*** | < 0,001 |
-| FinBERT | 4 giờ | CAR (%) | 1.352 | 0,003 | −0,018 | 0,021*** | 0,020 |
-| FinBERT | 4 giờ | Độ lớn lợi suất (%) | 1.352 | 0,056 | 0,086 | −0,030*** | 0,009 |
+| FinBERT | 4 giờ | CAR (%) | 1.352 | 0,004 | −0,017 | 0,021*** | 0,026 |
+| FinBERT | 4 giờ | Độ lớn lợi suất (%) | 1.352 | 0,056 | 0,085 | −0,029*** | 0,013 |
 | FinBERT | 4 giờ | Khối lượng (log) | 1.352 | 0,030 | 0,060 | −0,030*** | < 0,001 |
-| FinBERT | 24 giờ | CAR (%) | 1.351 | −0,008 | −0,054 | 0,046*** | 0,060 |
-| FinBERT | 24 giờ | Độ lớn lợi suất (%) | 1.351 | 0,028 | 0,062 | −0,034 | 1,000 |
+| FinBERT | 24 giờ | CAR (%) | 1.351 | −0,008 | −0,054 | 0,046*** | 0,057 |
+| FinBERT | 24 giờ | Độ lớn lợi suất (%) | 1.351 | 0,029 | 0,062 | −0,033 | 1,000 |
 | FinBERT | 24 giờ | Khối lượng (log) | 1.351 | 0,002 | 0,011 | −0,009*** | 0,002 |
-| Loughran - McDonald | 1 giờ | CAR (%) | 1.343 | 0,002 | 0,003 | −0,001 | 1,000 |
-| Loughran - McDonald | 1 giờ | Độ lớn lợi suất (%) | 1.343 | 0,013 | 0,038 | −0,025*** | < 0,001 |
+| Loughran - McDonald | 1 giờ | CAR (%) | 1.343 | 0,002 | 0,004 | −0,001 | 1,000 |
+| Loughran - McDonald | 1 giờ | Độ lớn lợi suất (%) | 1.343 | 0,013 | 0,037 | −0,024*** | < 0,001 |
 | Loughran - McDonald | 1 giờ | Khối lượng (log) | 1.343 | 0,041 | 0,085 | −0,044*** | < 0,001 |
-| Loughran - McDonald | 4 giờ | CAR (%) | 1.343 | 0,001 | −0,022 | 0,023* | 0,463 |
-| Loughran - McDonald | 4 giờ | Độ lớn lợi suất (%) | 1.343 | 0,044 | 0,108 | −0,064*** | < 0,001 |
-| Loughran - McDonald | 4 giờ | Khối lượng (log) | 1.343 | 0,021 | 0,068 | −0,047*** | < 0,001 |
-| Loughran - McDonald | 24 giờ | CAR (%) | 1.342 | −0,012 | −0,032 | 0,020 | 1,000 |
-| Loughran - McDonald | 24 giờ | Độ lớn lợi suất (%) | 1.342 | 0,027 | 0,104 | −0,078** | 0,438 |
-| Loughran - McDonald | 24 giờ | Khối lượng (log) | 1.342 | 0,001 | 0,012 | −0,011*** | 0,017 |
+| Loughran - McDonald | 4 giờ | CAR (%) | 1.343 | 0,002 | −0,021 | 0,023* | 0,555 |
+| Loughran - McDonald | 4 giờ | Độ lớn lợi suất (%) | 1.343 | 0,043 | 0,107 | −0,063*** | < 0,001 |
+| Loughran - McDonald | 4 giờ | Khối lượng (log) | 1.343 | 0,021 | 0,067 | −0,047*** | < 0,001 |
+| Loughran - McDonald | 24 giờ | CAR (%) | 1.342 | −0,012 | −0,031 | 0,020 | 1,000 |
+| Loughran - McDonald | 24 giờ | Độ lớn lợi suất (%) | 1.342 | 0,026 | 0,103 | −0,077** | 0,468 |
+| Loughran - McDonald | 24 giờ | Khối lượng (log) | 1.342 | 0,001 | 0,012 | −0,011*** | 0,015 |
 
 *Ghi chú.* Tin xấu và tin tốt là tam phân vị dưới và trên của điểm FinBERT (ngưỡng tính trên kỳ huấn luyện), hoặc điểm Loughran - McDonald âm và dương. Chênh lệch là giá trị trung bình của nhóm xấu trừ nhóm tốt, tính theo ngày sự kiện. CAR và độ lớn lợi suất tính bằng điểm phần trăm. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10% theo p-value chưa hiệu chỉnh; cột cuối là p-value Holm trong họ các phân tích khám phá. Tính toán của nhóm tác giả.
 
-Kiểm định Wald ở Bảng 8 bác bỏ giả thuyết β⁻ = β⁺ ở mức 10% đối với 3 trong 15 cặp tài sản - độ trễ khi chưa hiệu chỉnh, và 0 cặp sau hiệu chỉnh Holm. Điều này có nghĩa là nghiên cứu chưa tìm thấy bằng chứng có ý nghĩa thống kê rằng tin xấu và tin tốt có tác động khác nhau lên biến động theo ngày. Hồi quy phân vị cho kết luận gần tương tự, với 1 trong 45 kiểm định (05 tài sản, 03 độ trễ, 03 phân vị) đạt mức 10% sau hiệu chỉnh Holm; vì sai số chuẩn của hồi quy phân vị chưa hiệu chỉnh tự tương quan, kết quả đơn lẻ này chưa đủ để coi là bằng chứng bất đối xứng. Ở phản ứng quanh tin, một phân tích mang tính khám phá, Bảng 9 cho thấy trong 4 giờ sau tin, chênh lệch giữa nhóm tin xấu và nhóm tin tốt theo FinBERT là −0,030 log điểm về khối lượng giao dịch (p Holm < 0,001) và −0,030 điểm phần trăm về độ lớn lợi suất bất thường (p Holm = 0,009), và phân loại theo từ điển Loughran - McDonald cho kết quả cùng chiều. Dấu âm của các chênh lệch có nghĩa là tin tích cực đi kèm hoạt động giao dịch và biến động giá mạnh hơn tin tiêu cực, trái với kỳ vọng rằng tin xấu có tác động mạnh hơn. Bên cạnh đó, CAR 4 giờ sau tin tốt thấp hơn sau tin xấu 0,021 điểm phần trăm (p Holm = 0,020), còn ở 24 giờ chênh lệch là 0,046 điểm phần trăm (p Holm = 0,060), gợi ý giá có xu hướng điều chỉnh giảm sau tin tốt; vì đây là phân tích khám phá và mỗi nhóm tin đơn lẻ không có CAR khác 0 có ý nghĩa, kết quả này cần được kiểm định lại trên một mẫu sự kiện độc lập. Điều này có thể được lý giải do tin tích cực thường được đăng sau các đợt tăng giá, thu hút cả nhà đầu tư mới lẫn giao dịch chốt lời, nên hoạt động giao dịch tăng mạnh nhưng giá sau đó điều chỉnh. Kết quả này khác với Gür và Ünal (2026) về phản ứng mạnh hơn với tin tiêu cực, và khác với Chou và cộng sự (2023) và Kao và cộng sự (2024) về vai trò của tin tiêu cực đối với lợi suất. Do đó, RQ2 được ủng hộ theo nghĩa tồn tại bất đối xứng, nhưng theo chiều ngược với kỳ vọng và thể hiện ở hoạt động giao dịch trong ngày hơn là ở biến động theo ngày. Hình 1 minh họa lợi suất bất thường tích lũy theo nhóm cảm xúc của tin ở các cửa sổ sau tin.
+Kiểm định Wald ở Bảng 8 bác bỏ giả thuyết β⁻ = β⁺ ở mức 10% đối với 3 trong 15 cặp tài sản - độ trễ khi chưa hiệu chỉnh, và 0 cặp sau hiệu chỉnh Holm. Điều này có nghĩa là nghiên cứu chưa tìm thấy bằng chứng có ý nghĩa thống kê rằng tin xấu và tin tốt có tác động khác nhau lên biến động theo ngày. Hồi quy phân vị cho kết luận gần tương tự, với 1 trong 45 kiểm định (05 tài sản, 03 độ trễ, 03 phân vị) đạt mức 10% sau hiệu chỉnh Holm; vì sai số chuẩn của hồi quy phân vị chưa hiệu chỉnh tự tương quan, kết quả đơn lẻ này chưa đủ để coi là bằng chứng bất đối xứng. Ở phản ứng quanh tin, một phân tích mang tính khám phá, Bảng 9 cho thấy trong 4 giờ sau tin, chênh lệch giữa nhóm tin xấu và nhóm tin tốt theo FinBERT là −0,030 log điểm về khối lượng giao dịch (p Holm < 0,001) và −0,029 điểm phần trăm về độ lớn lợi suất bất thường (p Holm = 0,013), và phân loại theo từ điển Loughran - McDonald cho kết quả cùng chiều. Dấu âm của các chênh lệch có nghĩa là tin tích cực đi kèm hoạt động giao dịch và biến động giá mạnh hơn tin tiêu cực, trái với kỳ vọng rằng tin xấu có tác động mạnh hơn. Bên cạnh đó, CAR 4 giờ sau tin tốt thấp hơn sau tin xấu 0,021 điểm phần trăm (p Holm = 0,026), còn ở 24 giờ chênh lệch là 0,046 điểm phần trăm (p Holm = 0,057), gợi ý giá có xu hướng điều chỉnh giảm sau tin tốt; vì đây là phân tích khám phá và mỗi nhóm tin đơn lẻ không có CAR khác 0 có ý nghĩa, kết quả này cần được kiểm định lại trên một mẫu sự kiện độc lập. Điều này có thể được lý giải do tin tích cực thường được đăng sau các đợt tăng giá, thu hút cả nhà đầu tư mới lẫn giao dịch chốt lời, nên hoạt động giao dịch tăng mạnh nhưng giá sau đó điều chỉnh. Kết quả này khác với Gür và Ünal (2026) về phản ứng mạnh hơn với tin tiêu cực, và khác với Chou và cộng sự (2023) và Kao và cộng sự (2024) về vai trò của tin tiêu cực đối với lợi suất. Do đó, RQ2 được ủng hộ theo nghĩa tồn tại bất đối xứng, nhưng theo chiều ngược với kỳ vọng và thể hiện ở hoạt động giao dịch trong ngày hơn là ở biến động theo ngày. Hình 1 minh họa lợi suất bất thường tích lũy theo nhóm cảm xúc của tin ở các cửa sổ sau tin.
 
 **Hình 1**
 
@@ -364,7 +364,7 @@ Kiểm định Wald ở Bảng 8 bác bỏ giả thuyết β⁻ = β⁺ ở mứ
 
 *Ghi chú.* Trung bình theo ngày sự kiện của CAR (đơn vị phần trăm) theo ba nhóm tam phân vị của điểm FinBERT (negative là nhóm tin xấu, middle là nhóm giữa, positive là nhóm tin tốt) ở các cửa sổ 1 giờ [0,0], 4 giờ [0,3] và 24 giờ [0,23] tính theo số nến sau T_0; các điểm không kèm khoảng tin cậy.
 
-Đối với RQ4, nghiên cứu xem xét ba khía cạnh là giá có chạy trước tin hay không, chiều dẫn dắt giữa cảm xúc và giá theo ngày, và liệu kết luận có phụ thuộc vào đồng hồ dùng để gán thời điểm. Về khía cạnh thứ nhất, lợi suất bất thường tích lũy trong 04 nến trước tin [-4, -1] là −0,002 điểm phần trăm (p Holm = 1,000), nên nghiên cứu chưa ghi nhận dấu hiệu giá đã dịch chuyển có hướng trước khi tin xuất hiện. Tuy nhiên, khối lượng giao dịch trước tin lớn hơn bình thường một cách có ý nghĩa sau hiệu chỉnh (0,074 log điểm, p Holm < 0,001), ở mức tương đương với giờ đầu sau tin (0,067 log điểm). Về khía cạnh thứ hai, Bảng 10 cho thấy lợi suất dẫn trước cảm xúc FinBERT ở cả 05 tài sản sau hiệu chỉnh Holm, trong khi cảm xúc dẫn trước lợi suất ở 2 tài sản khi chưa hiệu chỉnh và 0 tài sản sau hiệu chỉnh; với RV, có 0 kiểm định có ý nghĩa sau hiệu chỉnh. Điều này có nghĩa là trong mẫu hiện tại, chiều giá dẫn trước cảm xúc có bằng chứng dự báo mạnh hơn chiều ngược lại. Tuy nhiên, sai số giờ công bố và tin trùng thời điểm không cho phép khẳng định tin chỉ phản ánh giá hoặc giải thích nguyên nhân khối lượng tăng trước mốc công bố. Một cơ chế khả dĩ là các tin mô tả biến động giá lấy chính lợi suất trước đó làm nội dung; nghiên cứu chưa lượng hóa riêng cơ chế này. Kết quả này tương đồng với Kraaijeveld và De Smedt (2020), những người ghi nhận giá dẫn dắt cảm xúc trên Twitter ở nhiều đồng tiền, và hàm ý rằng quan hệ đồng thời giữa tin và giá không nên được diễn giải là tin làm thay đổi giá. Về khía cạnh thứ ba, Bảng 11 so sánh phản ứng khi gán thời điểm theo giờ đăng và theo giờ thấy tin trên các tin có đủ hai đồng hồ.
+Đối với RQ4, nghiên cứu xem xét ba khía cạnh là giá có chạy trước tin hay không, chiều dẫn dắt giữa cảm xúc và giá theo ngày, và liệu kết luận có phụ thuộc vào đồng hồ dùng để gán thời điểm. Về khía cạnh thứ nhất, lợi suất bất thường tích lũy trong 04 nến trước tin [-4, -1] là −0,002 điểm phần trăm (p Holm = 1,000), nên nghiên cứu chưa ghi nhận dấu hiệu giá đã dịch chuyển có hướng trước khi tin xuất hiện. Tuy nhiên, khối lượng giao dịch trước tin lớn hơn bình thường một cách có ý nghĩa sau hiệu chỉnh (0,074 log điểm, p Holm < 0,001), ở mức tương đương với giờ đầu sau tin (0,066 log điểm). Về khía cạnh thứ hai, Bảng 10 cho thấy lợi suất dẫn trước cảm xúc FinBERT ở cả 05 tài sản sau hiệu chỉnh Holm, trong khi cảm xúc dẫn trước lợi suất ở 2 tài sản khi chưa hiệu chỉnh và 0 tài sản sau hiệu chỉnh; với RV, có 0 kiểm định có ý nghĩa sau hiệu chỉnh. Điều này có nghĩa là trong mẫu hiện tại, chiều giá dẫn trước cảm xúc có bằng chứng dự báo mạnh hơn chiều ngược lại. Tuy nhiên, sai số giờ công bố và tin trùng thời điểm không cho phép khẳng định tin chỉ phản ánh giá hoặc giải thích nguyên nhân khối lượng tăng trước mốc công bố. Một cơ chế khả dĩ là các tin mô tả biến động giá lấy chính lợi suất trước đó làm nội dung; nghiên cứu chưa lượng hóa riêng cơ chế này. Kết quả này tương đồng với Kraaijeveld và De Smedt (2020), những người ghi nhận giá dẫn dắt cảm xúc trên Twitter ở nhiều đồng tiền, và hàm ý rằng quan hệ đồng thời giữa tin và giá không nên được diễn giải là tin làm thay đổi giá. Về khía cạnh thứ ba, Bảng 11 so sánh phản ứng khi gán thời điểm theo giờ đăng và theo giờ thấy tin trên các tin có đủ hai đồng hồ.
 
 **Bảng 10**
 
@@ -372,22 +372,22 @@ Kiểm định Wald ở Bảng 8 bác bỏ giả thuyết β⁻ = β⁺ ở mứ
 
 | Tài sản | Biến thị trường | Chiều kiểm định | Số quan sát | Độ trễ | p | p Holm |
 |---|---|---|---|---:|---:|---:|
-| BNB | ret | sent_finbert → ret | 896 | 1 | 0,008*** | 0,120 |
-| BNB | ret | ret → sent_finbert | 896 | 1 | < 0,001*** | < 0,001 |
-| BNB | rv | sent_finbert → rv | 813 | 7 | 0,476 | 1,000 |
-| BNB | rv | rv → sent_finbert | 813 | 7 | 0,388 | 1,000 |
-| BTC | ret | sent_finbert → ret | 896 | 7 | 0,102 | 1,000 |
+| BNB | ret | sent_finbert → ret | 896 | 1 | 0,004*** | 0,062 |
+| BNB | ret | ret → sent_finbert | 896 | 1 | < 0,001*** | 0,001 |
+| BNB | rv | sent_finbert → rv | 813 | 7 | 0,490 | 1,000 |
+| BNB | rv | rv → sent_finbert | 813 | 7 | 0,421 | 1,000 |
+| BTC | ret | sent_finbert → ret | 896 | 7 | 0,101 | 1,000 |
 | BTC | ret | ret → sent_finbert | 896 | 7 | < 0,001*** | < 0,001 |
 | BTC | rv | sent_finbert → rv | 813 | 7 | 0,433 | 1,000 |
 | BTC | rv | rv → sent_finbert | 813 | 7 | 0,274 | 1,000 |
-| ETH | ret | sent_finbert → ret | 896 | 3 | 0,878 | 1,000 |
+| ETH | ret | sent_finbert → ret | 896 | 3 | 0,898 | 1,000 |
 | ETH | ret | ret → sent_finbert | 896 | 3 | < 0,001*** | < 0,001 |
-| ETH | rv | sent_finbert → rv | 813 | 3 | 0,238 | 1,000 |
-| ETH | rv | rv → sent_finbert | 813 | 3 | 0,025** | 0,347 |
-| SOL | ret | sent_finbert → ret | 896 | 4 | 0,025** | 0,347 |
+| ETH | rv | sent_finbert → rv | 813 | 3 | 0,271 | 1,000 |
+| ETH | rv | rv → sent_finbert | 813 | 3 | 0,020** | 0,282 |
+| SOL | ret | sent_finbert → ret | 896 | 4 | 0,025** | 0,324 |
 | SOL | ret | ret → sent_finbert | 896 | 4 | < 0,001*** | < 0,001 |
-| SOL | rv | sent_finbert → rv | 813 | 1 | 0,459 | 1,000 |
-| SOL | rv | rv → sent_finbert | 813 | 1 | 0,668 | 1,000 |
+| SOL | rv | sent_finbert → rv | 813 | 1 | 0,460 | 1,000 |
+| SOL | rv | rv → sent_finbert | 813 | 1 | 0,669 | 1,000 |
 | XRP | ret | sent_finbert → ret | 896 | 2 | 0,307 | 1,000 |
 | XRP | ret | ret → sent_finbert | 896 | 2 | < 0,001*** | < 0,001 |
 | XRP | rv | sent_finbert → rv | 813 | 4 | 0,139 | 1,000 |
@@ -420,27 +420,27 @@ Bảng 11 cho thấy trên 38 cặp tin - tài sản có đủ hai đồng hồ,
 | **Panel A. Biến động thực hiện RV ngày t + 1** |  |  |  |  |  |  |
 | Elastic Net | Chỉ thị trường | 272 | 5,413 | 0,2465 | — | — |
 | Elastic Net | + số tin thô | 272 | 5,430 | 0,2420 | — | — |
-| Elastic Net | + văn bản | 272 | 5,552 | 0,2073 | 0,161 | 0,785 |
+| Elastic Net | + văn bản | 272 | 5,553 | 0,2073 | 0,162 | 0,784 |
 | XGBoost | Chỉ thị trường | 272 | 5,722 | 0,1581 | — | — |
 | XGBoost | + số tin thô | 272 | 5,561 | 0,2048 | — | — |
-| XGBoost | + văn bản | 272 | 5,375 | 0,2571 | 0,020** | 0,006*** |
+| XGBoost | + văn bản | 272 | 5,368 | 0,2591 | 0,019** | 0,006*** |
 | LightGBM | Chỉ thị trường | 272 | 5,321 | 0,2720 | — | — |
 | LightGBM | + số tin thô | 272 | 5,384 | 0,2546 | — | — |
-| LightGBM | + văn bản | 272 | 5,405 | 0,2489 | 0,669 | 0,235 |
+| LightGBM | + văn bản | 272 | 5,397 | 0,2511 | 0,618 | 0,267 |
 | **Panel B. Lợi suất log ngày t + 1** |  |  |  |  |  |  |
 | Elastic Net | Chỉ thị trường | 272 | 0,02416 | −0,0006 | — | — |
 | Elastic Net | + số tin thô | 272 | 0,02416 | −0,0006 | — | — |
-| Elastic Net | + văn bản | 272 | 0,02416 | −0,0005 | 0,994 | 0,434 |
+| Elastic Net | + văn bản | 272 | 0,02416 | −0,0006 | 0,973 | 0,448 |
 | XGBoost | Chỉ thị trường | 272 | 0,02432 | −0,0141 | — | — |
 | XGBoost | + số tin thô | 272 | 0,02430 | −0,0121 | — | — |
-| XGBoost | + văn bản | 272 | 0,02442 | −0,0224 | 0,540 | 0,388 |
+| XGBoost | + văn bản | 272 | 0,02438 | −0,0184 | 0,705 | 0,310 |
 | LightGBM | Chỉ thị trường | 272 | 0,02441 | −0,0216 | — | — |
 | LightGBM | + số tin thô | 272 | 0,02445 | −0,0247 | — | — |
-| LightGBM | + văn bản | 272 | 0,02430 | −0,0122 | 0,776 | 0,111 |
+| LightGBM | + văn bản | 272 | 0,02442 | −0,0223 | 0,919 | 0,191 |
 
 *Ghi chú.* RMSE của RV nhân với 10⁴. R²OS là R² ngoài mẫu so với trung bình lịch sử theo phương trình (14). p (DM) và p (CW) là p-value của kiểm định Diebold - Mariano có hiệu chỉnh mẫu nhỏ và kiểm định Clark - West khi so mô hình có văn bản với mô hình chỉ có biến thị trường; ký hiệu "—" là không áp dụng. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10%. Tính toán của nhóm tác giả.
 
-Trên toàn bộ 30 cặp (05 tài sản, 03 mô hình và 02 biến mục tiêu là lợi suất và RV), mô hình bổ sung văn bản có R² ngoài mẫu cao hơn mô hình chỉ có biến thị trường ở 9 cặp, và chênh lệch có ý nghĩa ở mức 10% theo kiểm định Diebold - Mariano hoặc Clark - West trước hiệu chỉnh ở 7 cặp, còn sau hiệu chỉnh Holm là 0 cặp. Các kiểm định này chỉ dùng những ngày mà mọi phiên bản mô hình đều có dự báo, tối đa 235 quan sát chung cho mỗi cặp. Điều này có nghĩa là nghiên cứu chưa tìm thấy bằng chứng có ý nghĩa thống kê rằng văn bản cải thiện dự báo ngoài mẫu so với mô hình chỉ có biến thị trường, và với chỉ 9/30 cặp có R² ngoài mẫu cao hơn, văn bản thường làm dự báo kém đi do thêm nhiễu. Điều này được lý giải do biến động có tính bền cao nên giá trị trễ của chính nó đã chứa phần lớn thông tin, và theo kết quả Granger ở trên, giọng điệu tin chủ yếu đi sau lợi suất nên ít thông tin mới về tương lai, tương tự nhận định của Gür và Ünal (2026) rằng giá trễ giải thích phần lớn biến động giá Bitcoin. Kết quả này khác với Ortu và cộng sự (2022) và Loginova và cộng sự (2024), những nghiên cứu ghi nhận mô hình có văn bản tốt hơn mô hình chỉ có biến kỹ thuật, nhưng các nghiên cứu đó đo độ chính xác phân loại hướng giá và không dùng kiểm định bội cho chênh lệch dự báo. Hình 2 cho thấy sai số bình phương trung bình trượt của dự báo lợi suất BTC theo ba phiên bản đặc trưng.
+Trên toàn bộ 30 cặp (05 tài sản, 03 mô hình và 02 biến mục tiêu là lợi suất và RV), mô hình bổ sung văn bản có R² ngoài mẫu cao hơn mô hình chỉ có biến thị trường ở 11 cặp, và chênh lệch có ý nghĩa ở mức 10% theo kiểm định Diebold - Mariano hoặc Clark - West trước hiệu chỉnh ở 6 cặp, còn sau hiệu chỉnh Holm là 0 cặp. Các kiểm định này chỉ dùng những ngày mà mọi phiên bản mô hình đều có dự báo, tối đa 235 quan sát chung cho mỗi cặp. Điều này có nghĩa là nghiên cứu chưa tìm thấy bằng chứng có ý nghĩa thống kê rằng văn bản cải thiện dự báo ngoài mẫu so với mô hình chỉ có biến thị trường, và với chỉ 11/30 cặp có R² ngoài mẫu cao hơn, văn bản thường làm dự báo kém đi do thêm nhiễu. Điều này được lý giải do biến động có tính bền cao nên giá trị trễ của chính nó đã chứa phần lớn thông tin, và theo kết quả Granger ở trên, giọng điệu tin chủ yếu đi sau lợi suất nên ít thông tin mới về tương lai, tương tự nhận định của Gür và Ünal (2026) rằng giá trễ giải thích phần lớn biến động giá Bitcoin. Kết quả này khác với Ortu và cộng sự (2022) và Loginova và cộng sự (2024), những nghiên cứu ghi nhận mô hình có văn bản tốt hơn mô hình chỉ có biến kỹ thuật, nhưng các nghiên cứu đó đo độ chính xác phân loại hướng giá và không dùng kiểm định bội cho chênh lệch dự báo. Hình 2 cho thấy sai số bình phương trung bình trượt của dự báo lợi suất BTC theo ba phiên bản đặc trưng.
 
 Bên cạnh đó, Bảng 13 trình bày kiểm định giá trị dự báo có điều kiện của Giacomini và White (2006) giữa mô hình có văn bản và mô hình chỉ có biến thị trường.
 
@@ -451,7 +451,7 @@ Bên cạnh đó, Bảng 13 trình bày kiểm định giá trị dự báo có 
 | Tài sản | Biến mục tiêu | Độ trễ h | Số quan sát | Elastic Net | XGBoost | LightGBM |
 |---|---|---|---:|---:|---:|---:|
 | BNB | Lợi suất | 1 | 16 | 1,000 | 1,000 | 1,000 |
-| BNB | RV | 1 | 16 | 1,000 | 1,000 | 1,000 |
+| BNB | RV | 1 | 16 | 1,000 | 0,860 | 1,000 |
 | BTC | Lợi suất | 1 | 235 | 1,000 | 1,000 | 1,000 |
 | BTC | RV | 1 | 235 | 1,000 | 1,000 | 1,000 |
 | ETH | Lợi suất | 1 | 60 | 1,000 | 1,000 | 1,000 |
@@ -467,23 +467,23 @@ Bên cạnh đó, Bảng 13 trình bày kiểm định giá trị dự báo có 
 | ETH | Lợi suất | 3 | 60 | 1,000 | 1,000 | 1,000 |
 | ETH | RV | 3 | 60 | 1,000 | 1,000 | 1,000 |
 | SOL | Lợi suất | 3 | 13 | 1,000 | 1,000 | 1,000 |
-| SOL | RV | 3 | 13 | < 0,001*** | 0,767 | 0,001*** |
+| SOL | RV | 3 | 13 | < 0,001*** | 0,758 | 0,001*** |
 | XRP | Lợi suất | 3 | 19 | 1,000 | 1,000 | 1,000 |
 | XRP | RV | 3 | 19 | 1,000 | 1,000 | 1,000 |
-| BNB | Lợi suất | 7 | 16 | 1,000 | 1,000 | 1,000 |
-| BNB | RV | 7 | 16 | 0,575 | 0,150 | 1,000 |
+| BNB | Lợi suất | 7 | 16 | 0,735 | 1,000 | 1,000 |
+| BNB | RV | 7 | 16 | 0,117 | 1,000 | 1,000 |
 | BTC | Lợi suất | 7 | 235 | 1,000 | 1,000 | 1,000 |
 | BTC | RV | 7 | 235 | 1,000 | 1,000 | 1,000 |
-| ETH | Lợi suất | 7 | 60 | 0,472 | 1,000 | 1,000 |
+| ETH | Lợi suất | 7 | 60 | 0,241 | 1,000 | 1,000 |
 | ETH | RV | 7 | 60 | < 0,001*** | 1,000 | 1,000 |
-| SOL | Lợi suất | 7 | 13 | 1,000 | 1,000 | 1,000 |
-| SOL | RV | 7 | 13 | < 0,001*** | 1,000 | 1,000 |
-| XRP | Lợi suất | 7 | 19 | 1,000 | 0,647 | 1,000 |
-| XRP | RV | 7 | 19 | 0,142 | 0,902 | 1,000 |
+| SOL | Lợi suất | 7 | 13 | 0,860 | 1,000 | 1,000 |
+| SOL | RV | 7 | 13 | < 0,001*** | 0,029** | 1,000 |
+| XRP | Lợi suất | 7 | 19 | 1,000 | 0,071* | 1,000 |
+| XRP | RV | 7 | 19 | 0,136 | 0,868 | 1,000 |
 
 *Ghi chú.* Giá trị trong ô là p-value đã hiệu chỉnh Holm của thống kê Giacomini - White với giả thuyết không là hai mô hình có cùng sai số dự báo có điều kiện; kiểm định không cho biết mô hình nào tốt hơn. Số quan sát là số ngày chung lớn nhất trong cửa sổ cuộn 500 ngày. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10%. Tính toán của nhóm tác giả.
 
-Có 4 trong 90 kiểm định bác bỏ giả thuyết không ở mức 10% sau hiệu chỉnh Holm, trong khi số quan sát chung chỉ từ 13 đến 235 ngày. Điều này có nghĩa là trong phần lớn trường hợp, nghiên cứu chưa tìm thấy bằng chứng rằng văn bản thay đổi độ chính xác dự báo có điều kiện; các trường hợp bác bỏ tập trung ở chuỗi rất ngắn nên dễ là kết quả ngẫu nhiên và không cho biết chiều cải thiện, phù hợp với kết luận rút ra từ Bảng 12.
+Có 6 trong 90 kiểm định bác bỏ giả thuyết không ở mức 10% sau hiệu chỉnh Holm, trong khi số quan sát chung chỉ từ 13 đến 235 ngày. Điều này có nghĩa là trong phần lớn trường hợp, nghiên cứu chưa tìm thấy bằng chứng rằng văn bản thay đổi độ chính xác dự báo có điều kiện; các trường hợp bác bỏ tập trung ở chuỗi rất ngắn nên dễ là kết quả ngẫu nhiên và không cho biết chiều cải thiện, phù hợp với kết luận rút ra từ Bảng 12.
 
 **Hình 2**
 
@@ -502,14 +502,14 @@ Cuối cùng, nghiên cứu kiểm tra độ vững của kết quả bằng cá
 | Tài sản | Toàn mẫu | Trước 2025 | Từ 2025 |
 |---|---:|---:|---:|
 | BTC | 0,00000 (0,00015) | 0,00020 (0,00018) | −0,00026 (0,00032) |
-| ETH | 0,00040 (0,00030) | 0,00050 (0,00045) | 0,00025 (0,00029) |
-| SOL | −0,00053** (0,00026) | −0,00055** (0,00026) | −0,00033 (0,00057) |
-| BNB | 0,00003 (0,00009) | 0,00014 (0,00011) | −0,00022 (0,00015) |
-| XRP | −0,00085 (0,00081) | −0,00101 (0,00112) | 0,00000 (0,00041) |
+| ETH | 0,00039 (0,00030) | 0,00048 (0,00044) | 0,00023 (0,00028) |
+| SOL | −0,00053** (0,00026) | −0,00056** (0,00027) | −0,00033 (0,00057) |
+| BNB | 0,00005 (0,00009) | 0,00018* (0,00010) | −0,00023 (0,00016) |
+| XRP | −0,00085 (0,00081) | −0,00101 (0,00112) | 0,00001 (0,00041) |
 
 *Ghi chú.* Hệ số của biến cảm xúc FinBERT trong hồi quy dự báo RV với h = 1, sai số chuẩn Newey - West trong ngoặc. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10% theo p-value chưa hiệu chỉnh. Tính toán của nhóm tác giả.
 
-Dấu của hệ số FinBERT giữa hai giai đoạn trùng nhau ở 2 trong 5 tài sản, và có 2 hệ số đạt mức 10% trong số các ước lượng ở Bảng 14. Điều này có nghĩa là có một số ước lượng đạt ý nghĩa ở từng giai đoạn riêng lẻ, nhưng chúng không nhất quán giữa các giai đoạn. Khi thêm chỉ số bất định tiền mã hóa làm biến kiểm soát, số quan sát giảm vì chuỗi này chỉ có đến cuối năm 2024, và có 0 trong 15 kiểm định Wald đạt mức 10% sau hiệu chỉnh Holm. Bên cạnh đó, nghiên cứu tính lại chỉ số ngày theo hai cách để kiểm tra liệu kết quả có bị chi phối bởi một vài trang tin đăng nhiều bài hay bởi các tin chỉ mô tả diễn biến giá. Cách thứ nhất cho mỗi tên miền một phiếu trong ngày, tức trọng số của mỗi tin bằng nghịch đảo số tin của tên miền đó trong ngày; cách thứ hai loại toàn bộ tin thuộc câu chuyện giá và đầu cơ. Bảng 15 trình bày hệ số của FinBERT trong hồi quy dự báo RV một ngày theo ba phiên bản chỉ số.
+Dấu của hệ số FinBERT giữa hai giai đoạn trùng nhau ở 2 trong 5 tài sản, và có 3 hệ số đạt mức 10% trong số các ước lượng ở Bảng 14. Điều này có nghĩa là có một số ước lượng đạt ý nghĩa ở từng giai đoạn riêng lẻ, nhưng chúng không nhất quán giữa các giai đoạn. Khi thêm chỉ số bất định tiền mã hóa làm biến kiểm soát, số quan sát giảm vì chuỗi này chỉ có đến cuối năm 2024, và có 0 trong 15 kiểm định Wald đạt mức 10% sau hiệu chỉnh Holm. Bên cạnh đó, nghiên cứu tính lại chỉ số ngày theo hai cách để kiểm tra liệu kết quả có bị chi phối bởi một vài trang tin đăng nhiều bài hay bởi các tin chỉ mô tả diễn biến giá. Cách thứ nhất cho mỗi tên miền một phiếu trong ngày, tức trọng số của mỗi tin bằng nghịch đảo số tin của tên miền đó trong ngày; cách thứ hai loại toàn bộ tin thuộc câu chuyện giá và đầu cơ. Bảng 15 trình bày hệ số của FinBERT trong hồi quy dự báo RV một ngày theo ba phiên bản chỉ số.
 
 **Bảng 15**
 
@@ -518,18 +518,18 @@ Dấu của hệ số FinBERT giữa hai giai đoạn trùng nhau ở 2 trong 5 
 | Tài sản | Chỉ số chính | Trọng số nguồn | Bỏ tin giá - đầu cơ |
 |---|---:|---:|---:|
 | BTC | 0,00000 (0,00015) | −0,00009 (0,00012) | 0,00002 (0,00014) |
-| ETH | 0,00040 (0,00030) | 0,00032 (0,00021) | 0,00047* (0,00028) |
+| ETH | 0,00039 (0,00030) | 0,00031 (0,00021) | 0,00047* (0,00028) |
 | SOL | −0,00053** (0,00026) | −0,00037** (0,00019) | −0,00031 (0,00024) |
-| BNB | 0,00003 (0,00009) | 0,00004 (0,00009) | −0,00003 (0,00011) |
-| XRP | −0,00085 (0,00081) | −0,00067 (0,00052) | −0,00072 (0,00085) |
+| BNB | 0,00005 (0,00009) | 0,00008 (0,00009) | −0,00001 (0,00011) |
+| XRP | −0,00085 (0,00081) | −0,00067 (0,00053) | −0,00072 (0,00085) |
 
 *Ghi chú.* Hệ số của biến cảm xúc FinBERT trong hồi quy dự báo RV với h = 1 trên toàn mẫu, sai số chuẩn Newey - West trong ngoặc. "Trọng số nguồn" cho mỗi tên miền một phiếu trong ngày; "Bỏ tin giá - đầu cơ" loại tin thuộc câu chuyện giá và đầu cơ trước khi tính chỉ số. ***, **, * biểu thị mức ý nghĩa thống kê lần lượt là 1%, 5% và 10% theo p-value chưa hiệu chỉnh. Tính toán của nhóm tác giả.
 
-Trên toàn bộ 45 hệ số FinBERT của mỗi biến thể (05 tài sản, 03 biến mục tiêu, 03 độ trễ, toàn mẫu), phiên bản trọng số nguồn có 6 hệ số đạt mức 10% trước hiệu chỉnh và 0 hệ số sau hiệu chỉnh Holm, cùng dấu với chỉ số chính ở 39 hệ số; phiên bản bỏ tin giá - đầu cơ có 9 hệ số đạt mức 10% trước hiệu chỉnh và 0 hệ số sau hiệu chỉnh, cùng dấu với chỉ số chính ở 36 hệ số. Điều này có nghĩa là trong hồi quy dự báo theo ngày, việc chưa ghi nhận hệ số cảm xúc FinBERT có ý nghĩa sau hiệu chỉnh Holm không thay đổi khi cho mỗi tên miền một phiếu hoặc khi loại tin giá và đầu cơ khỏi chỉ số. Hai cách dựng chỉ số này chỉ được kiểm tra trong hồi quy dự báo; nghiên cứu không tái ước lượng kiểm định Granger theo từng cách.
+Trên toàn bộ 45 hệ số FinBERT của mỗi biến thể (05 tài sản, 03 biến mục tiêu, 03 độ trễ, toàn mẫu), phiên bản trọng số nguồn có 6 hệ số đạt mức 10% trước hiệu chỉnh và 0 hệ số sau hiệu chỉnh Holm, cùng dấu với chỉ số chính ở 40 hệ số; phiên bản bỏ tin giá - đầu cơ có 9 hệ số đạt mức 10% trước hiệu chỉnh và 0 hệ số sau hiệu chỉnh, cùng dấu với chỉ số chính ở 34 hệ số. Điều này có nghĩa là trong hồi quy dự báo theo ngày, việc chưa ghi nhận hệ số cảm xúc FinBERT có ý nghĩa sau hiệu chỉnh Holm không thay đổi khi cho mỗi tên miền một phiếu hoặc khi loại tin giá và đầu cơ khỏi chỉ số. Hai cách dựng chỉ số này chỉ được kiểm tra trong hồi quy dự báo; nghiên cứu không tái ước lượng kiểm định Granger theo từng cách.
 
 ## 5. Kết luận
 
-Nghiên cứu xây dựng một quy trình dữ liệu văn bản đúng thời điểm cho thị trường tiền mã hóa và kiểm định vai trò của cảm xúc, sự chú ý và câu chuyện thị trường trong 142.646 tin tức tiếng Anh đối với lợi suất, biến động và khối lượng giao dịch của 05 tài sản lớn giai đoạn 2023 - 2026. Về đo lường, nghiên cứu ghi nhận độ lệch đáng kể giữa các đồng hồ dữ liệu, với giờ thấy tin của GDELT trễ trung vị 142 phút so với giờ đăng và 16,7% tin bị gán sang ngày khác nếu dùng đồng hồ này. FinBERT phân biệt tin tốt và tin xấu tốt hơn hai từ điển và CryptoBERT trên nhãn yếu, nên RQ1 được ủng hộ về khả năng phân biệt sắc thái, dù hồi quy dự báo chưa đủ để xếp hạng các thước đo. Đối với tác động lên giá, nghiên cứu không đủ bằng chứng về lợi suất bất thường có hướng sau tin (MDE của CAR 4 giờ là 2,8 bp), nhưng khối lượng giao dịch bất thường tăng có ý nghĩa quanh tin, mạnh hơn ở các chủ đề DeFi, vĩ mô và tiền tệ, stablecoin (RQ3), và mạnh hơn sau tin tốt so với tin xấu (RQ2). Kiểm định Granger cho thấy lợi suất dẫn trước cảm xúc của tin ở cả 05 tài sản trong khi chiều ngược lại không có ý nghĩa sau hiệu chỉnh (RQ4), và bổ sung văn bản chưa cải thiện dự báo ngoài mẫu (RQ5). Trong mẫu và cách đo này, bằng chứng chưa ủng hộ sức dự báo gia tăng của văn bản ở tần suất ngày. Quan hệ Granger chỉ mô tả thứ tự dự báo, không xác định giá gây ra nội dung tin hay loại trừ sai số thời điểm công bố.
+Nghiên cứu xây dựng một quy trình dữ liệu văn bản đúng thời điểm cho thị trường tiền mã hóa và kiểm định vai trò của cảm xúc, sự chú ý và câu chuyện thị trường trong 141.692 tin tức tiếng Anh đối với lợi suất, biến động và khối lượng giao dịch của 05 tài sản lớn giai đoạn 2023 - 2026. Về đo lường, nghiên cứu ghi nhận độ lệch đáng kể giữa các đồng hồ dữ liệu, với giờ thấy tin của GDELT trễ trung vị 142 phút so với giờ đăng và 16,7% tin bị gán sang ngày khác nếu dùng đồng hồ này. FinBERT phân biệt tin tốt và tin xấu tốt hơn hai từ điển và CryptoBERT trên nhãn yếu, nên RQ1 được ủng hộ về khả năng phân biệt sắc thái, dù hồi quy dự báo chưa đủ để xếp hạng các thước đo. Đối với tác động lên giá, nghiên cứu không đủ bằng chứng về lợi suất bất thường có hướng sau tin (MDE của CAR 4 giờ là 2,8 bp), nhưng khối lượng giao dịch bất thường tăng có ý nghĩa quanh tin, mạnh hơn ở các chủ đề DeFi, vĩ mô và tiền tệ, stablecoin (RQ3), và mạnh hơn sau tin tốt so với tin xấu (RQ2). Kiểm định Granger cho thấy lợi suất dẫn trước cảm xúc của tin ở cả 05 tài sản trong khi chiều ngược lại không có ý nghĩa sau hiệu chỉnh (RQ4), và bổ sung văn bản chưa cải thiện dự báo ngoài mẫu (RQ5). Trong mẫu và cách đo này, bằng chứng chưa ủng hộ sức dự báo gia tăng của văn bản ở tần suất ngày. Quan hệ Granger chỉ mô tả thứ tự dự báo, không xác định giá gây ra nội dung tin hay loại trừ sai số thời điểm công bố.
 
 Về hàm ý, đối với nhà đầu tư và đơn vị xây dựng chỉ số cảm xúc, kết quả cho thấy ngày của tin trong cơ sở dữ liệu không đồng nghĩa với ngày công bố, nên cần kiểm tra đồng hồ dữ liệu và loại bỏ khả năng văn bản bị chỉnh sửa sau khi công bố trước khi dùng tín hiệu cho giao dịch. Đối với nhà nghiên cứu, việc báo cáo độ lệch giữa các đồng hồ, ước lượng mô hình văn bản chỉ trên kỳ huấn luyện và hiệu chỉnh kiểm định bội giúp tránh kết luận quá mức từ các tín hiệu có kích thước hiệu ứng nhỏ. Đối với cơ quan quản lý, việc theo dõi dòng tin theo câu chuyện thị trường có thể là một nguồn dữ liệu bổ trợ cho giám sát rủi ro, song nghiên cứu chưa tìm thấy bằng chứng rằng một câu chuyện cụ thể báo trước biến động giá.
 

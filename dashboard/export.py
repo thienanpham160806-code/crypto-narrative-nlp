@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import numpy as np, pandas as pd
 from utils.common import CFG
+from features.daily_index import topical
 
 NARR = CFG["nlp"]["narratives"]
 OUT = ROOT / "dashboard" / "web" / "public" / "data"
@@ -132,7 +133,7 @@ def snippets(d: pd.DataFrame) -> pd.DataFrame:
 def main():
     P, I, T = ROOT / "data" / "processed", ROOT / "data" / "interim", ROOT / "outputs" / "tables"
     text, market, ucry = read(P / "text_daily.parquet"), read(P / "market_daily.parquet"), read(P / "ucry_daily.parquet")
-    docs, scores = read(I / "documents.parquet"), read(I / "doc_scores.parquet")
+    docs, scores = topical(read(I / "documents.parquet")), read(I / "doc_scores.parquet")
     real = T / "real"
     forecasts = read(real / "forecasts.csv")
     OUT.mkdir(parents=True, exist_ok=True)

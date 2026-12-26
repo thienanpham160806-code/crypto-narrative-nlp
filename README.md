@@ -16,11 +16,11 @@ Nghiên cứu đo cảm xúc, sự chú ý và 08 câu chuyện thị trường 
 
 ## Kết quả chính
 
-- **Dữ liệu.** Kho tin GDELT có tin trên 1.352/1.369 ngày (98,76%), gồm 140.593 tiêu đề GDELT và 2.053 hồ sơ SEC sau khi loại trùng và 150.160 cặp tin – tài sản cho nghiên cứu sự kiện theo giờ ([coverage.csv](outputs/tables/real/coverage.csv), [RESULTS.md](outputs/tables/real/RESULTS.md)).
+- **Dữ liệu.** Kho tin GDELT có tin trên 1.352/1.369 ngày (98,76%), gồm 139.639 tiêu đề GDELT và 2.053 hồ sơ SEC sau khi loại trùng và tin lạc đề, và 149.204 cặp tin – tài sản cho nghiên cứu sự kiện theo giờ ([coverage.csv](outputs/tables/real/coverage.csv), [RESULTS.md](outputs/tables/real/RESULTS.md)).
 - **FinBERT đo sắc thái tốt hơn từ điển (có ý nghĩa).** Trên 300 tiêu đề gán nhãn tay, AUC của FinBERT là 0,894, so với 0,718 của Loughran – McDonald và 0,726 của Harvard IV-4; trên 6.995 nhãn yếu CryptoPanic, AUC lần lượt là 0,712, 0,612 và 0,571 ([sentiment_validation.csv](outputs/tables/sentiment_validation.csv), [sentiment_validation_weak.csv](outputs/tables/sentiment_validation_weak.csv)).
-- **Tin không kéo theo lợi suất bất thường có hướng, nhưng kéo theo giao dịch.** CAR trung bình trong 4 giờ sau tin là −0,0068% (p Holm = 1, không có ý nghĩa), trong khi khối lượng giao dịch bất thường trong giờ đầu tăng 0,059 log điểm (p Holm = 0,005) ([event_tests.csv](outputs/tables/real/event_tests.csv)).
-- **Giá dẫn trước văn bản.** Kiểm định Granger cho thấy lợi suất dẫn trước cảm xúc FinBERT ở cả 05 tài sản (p Holm < 0,001), còn chiều cảm xúc → lợi suất không có ý nghĩa ở tài sản nào sau hiệu chỉnh Holm ([granger.csv](outputs/tables/real/granger.csv)).
-- **Văn bản chưa cải thiện dự báo ngoài mẫu.** Mô hình thêm văn bản có R² ngoài mẫu cao hơn mô hình chỉ có biến thị trường ở 9/30 cặp, nhưng 0/30 cặp có ý nghĩa sau hiệu chỉnh Holm (Diebold – Mariano, Clark – West) ([oos.csv](outputs/tables/real/oos.csv)).
+- **Tin không kéo theo lợi suất bất thường có hướng, nhưng kéo theo giao dịch.** CAR trung bình trong 4 giờ sau tin là −0,0074% (p Holm = 1, không có ý nghĩa), trong khi khối lượng giao dịch bất thường trong giờ đầu tăng 0,066 log điểm (p Holm < 0,001) ([event_tests.csv](outputs/tables/real/event_tests.csv)).
+- **Giá dẫn trước văn bản.** Kiểm định Granger cho thấy lợi suất dẫn trước cảm xúc FinBERT ở cả 05 tài sản (p Holm < 0,01), còn chiều cảm xúc → lợi suất không có ý nghĩa ở tài sản nào sau hiệu chỉnh Holm ([granger.csv](outputs/tables/real/granger.csv)).
+- **Văn bản chưa cải thiện dự báo ngoài mẫu.** Mô hình thêm văn bản có R² ngoài mẫu cao hơn mô hình chỉ có biến thị trường ở 11/30 cặp, nhưng 0/30 cặp có ý nghĩa sau hiệu chỉnh Holm (Diebold – Mariano, Clark – West) ([oos.csv](outputs/tables/real/oos.csv)).
 
 Đây là các quan hệ thống kê trong mẫu, không phải tác động nhân quả.
 
@@ -38,7 +38,7 @@ Nghiên cứu đo cảm xúc, sự chú ý và 08 câu chuyện thị trường 
 
 | Nguồn | Nội dung | Giai đoạn | Quy mô | Thời điểm công bố |
 |---|---|---|---|---|
-| [GDELT GKG 2.0](https://www.gdeltproject.org/) | Tiêu đề tin tiếng Anh lọc theo từ khóa tiền mã hóa (lô phút :00 mỗi giờ) | 01/01/2023 – 30/09/2026 | 140.593 tin (chạy lại từ 26/12/2026: 139.639 sau khi lọc tiêu đề lạc đề), có tin trên 1.352/1.369 ngày | Giờ đăng trong trang nếu hợp lệ (cùng ngày, không sau giờ thấy), nếu không thì giờ GDELT thấy tin lần đầu |
+| [GDELT GKG 2.0](https://www.gdeltproject.org/) | Tiêu đề tin tiếng Anh lọc theo từ khóa tiền mã hóa (lô phút :00 mỗi giờ) | 01/01/2023 – 30/09/2026 | 139.639 tin sau khi loại trùng và tin lạc đề, có tin trên 1.352/1.369 ngày | Giờ đăng trong trang nếu hợp lệ (cùng ngày, không sau giờ thấy), nếu không thì giờ GDELT thấy tin lần đầu |
 | [Binance](https://www.binance.com/) qua `ccxt` | Nến ngày và nến giờ BTC, ETH, SOL, BNB, XRP / USDT | 23/12/2022 – 01/10/2026 | 5 tài sản | Giờ mở nến UTC |
 | [SEC EDGAR](https://www.sec.gov/edgar) | Hồ sơ liên quan quỹ ETF tiền mã hóa (chỉ dùng cho nghiên cứu sự kiện) | 2023 – 2026 | 2.053 hồ sơ, 503 ngày | Giờ chấp nhận hồ sơ, đổi từ giờ New York sang UTC |
 | [CryptoPanic (Rahsaz)](https://github.com/soheilrahsaz/cryptoNewsDataset) | Phiếu bình chọn của người dùng, dùng làm nhãn yếu | đến 12/2025 | 6.995 tiêu đề | Không dùng làm biến giải thích |
