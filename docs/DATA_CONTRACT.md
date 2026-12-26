@@ -70,3 +70,7 @@ Trước khi có dữ liệu thật, Codex dùng `tests/fixtures/make_fixtures.p
 Bộ nộp Research Hub, sinh từ các file trên, không commit. `model_ready_data.xlsx` (coin × ngày, không ô trống; sheet `variables` ghi định nghĩa), `model_ready_data_event.zip` (tin × coin, cửa sổ theo PREREG_EVENT), `Data_raw/`.
 Đơn vị khác market_daily: r, RV, CAR tính bằng %; RV đã lấy căn. NEG/POS là tỷ trọng nhãn, không phải `neg_sent`/`pos_sent`.
 Tiêu đề GDELT tiếng Anh lạc đề (ETH Zurich, dimethyl ether…) bị loại bởi `daily_index.topical`, áp khi dựng text_daily và event; `documents.parquet` cũ vẫn dùng được. `outputs/tables/real` hiện có trước bộ lọc này.
+
+## 9. `outputs/tables/manuscript/` — `src/models/manuscript.py`
+Ước lượng đúng phương trình (1)–(3) của manuscript từ `model_ready_data.xlsx`; đặc tả và họ Holm ghi trong docstring, chốt trước khi chạy số thật. `outputs/tables/real` giữ đặc tả của paper tiếng Việt.
+`spec=manuscript`: độ trễ y từ t−1 như phương trình; `spec=add_y_t`: thêm y_t, là kiểm tra độ nhạy.
