@@ -9,6 +9,7 @@ tqdm>=4.66
 requests>=2.31
 tenacity>=8.2
 pyarrow>=15.0
+xlsxwriter>=3.1       # model_ready_data.xlsx
 python-dotenv>=1.0
 rapidfuzz>=3.0         # dedup tiêu đề gần trùng
 pytest>=8.0

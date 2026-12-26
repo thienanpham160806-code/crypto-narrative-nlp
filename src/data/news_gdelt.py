@@ -25,6 +25,16 @@ KEEP = {
     "vi": re.compile(r"bitcoin|\bbtc\b|ethereum|crypto|tiền (mã|điện tử|số|ảo|kỹ thuật số)|tài sản (số|mã hóa|ảo)|"
                      r"stablecoin|blockchain|binance|\busdt\b", re.I),
 }
+# Từ khóa trùng nghĩa ngoài tiền mã hóa: mật mã học/ký sinh trùng "crypto…", ETH Zurich, mã UNDP-ETH, hóa chất ether,
+# nhà nghỉ BnB, ngân hàng trung ương Bulgaria (BNB), "tether" = dây buộc. Tin chỉ khớp KEEP nhờ các cụm này là lạc đề.
+NOISE = re.compile(
+    r"(?i:\bcrypt(?:o(?:graph|gram|log|spor|zoolog|coc|gen|rch|nit)\w*|on\b))"
+    r"|\bUNDP-ETH-[\w-]*|\bEtH\b|\bETH[\s-]+(?i:z(?:u|ü|ue)rich|researchers?|professors?|scientists?|students?|domain|board|with ukraine|expert reviews)\b"
+    r"|(?i:\b(?!staked|wrapped|origin|spot|sell|buy|daily|monthly)\w*(?:yl|cellulose|crown|glycol|petroleum|tertiary|alcohol|polycarboxylate|starch)[\s-]+ethers?\b)"
+    r"|(?i:\bethers?[\s-]+(?:sul(?:ph|f)|carboxyl|amine|ketone|imide|and derivatives|cain|edge\b|gear))"
+    r"|(?i:\b(?:in|into|out of|from|through|across)\s+the\s+['\"‘’“”]?ether\b(?!\s+(?:etf|price|market|machine|futures|spot|fund|trust|token|ecosystem|network|community|space)))"
+    r"|\bBnB\b|(?i:\b(?:air|scare|farm|cute)[\s-]?bnbs?\b)|\bBNB\b(?=.*(?i:bulgaria|novinite|eurozone|gyurov|tour and travel|guest))|(?i:bulgaria.*)\bBNB\b"
+    r"|(?i:\bend of (?:\w+\s+){0,3}tether\b)|(?i:\b(?:dog|ankle|gps|space|electronic|umbilical)[\s-]+tethers?\b)|(?<![\w$])tether(?!\w)")
 TITLE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>")
 STRIDE = 16
 
@@ -34,6 +44,15 @@ def title_of(extras: str) -> str:
     return unicodedata.normalize("NFC", html.unescape(m.group(1))).strip() if m else ""
 
 
+def strip_noise(title: str) -> str:
+    return NOISE.sub(" ", title or "")
+
+
+def on_topic(title: str, lang: str = "en") -> bool:
+    """Còn từ khóa tiền mã hóa sau khi bỏ các cụm trùng nghĩa."""
+    return bool(KEEP[lang].search(strip_noise(title) if lang == "en" else title or ""))
+
+
 def parse(raw: bytes, lang: str) -> list[dict]:
     out = []
     for line in raw.decode("utf-8", "replace").split("\n"):
@@ -41,7 +60,7 @@ def parse(raw: bytes, lang: str) -> list[dict]:
         if len(c) < 27 or (lang == "vi" and "srclc:vie" not in c[25]):
             continue
         t = title_of(c[26])
-        if KEEP[lang].search(t):
+        if on_topic(t, lang):
             out.append(dict(date=c[1], domain=c[3], url=c[4], title=t))
     return out
 
@@ -112,6 +131,7 @@ def load(lang: str) -> pd.DataFrame:
     fs = [pd.read_json(f, lines=True, dtype=False, convert_dates=False) for f in sorted(cache_dir(lang).glob("*.jsonl")) if f.stat().st_size]
     df = pd.concat(fs) if fs else pd.DataFrame(columns=["date", "domain", "url", "title"])
     df["first_seen_utc"] = pd.to_datetime(df.date.astype(str), format="%Y%m%d%H%M%S", utc=True)
+    df = df[df.title.map(lambda t: on_topic(t, lang)).astype(bool)]      # cache cũ thu trước khi có bộ lọc
     df = df.sort_values("first_seen_utc").drop_duplicates("url").drop(columns="date")
     return df.assign(source=SOURCE[lang], lang=lang, body=None, published_at_utc=pd.NaT, ts_source="gdelt_seendate")
 

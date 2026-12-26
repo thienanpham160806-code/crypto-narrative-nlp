@@ -18,6 +18,8 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np, pandas as pd
 from utils.common import CFG, D
+from data.build_documents import tag
+from data.news_gdelt import on_topic
 
 NARR = CFG["nlp"]["narratives"]
 
@@ -44,6 +46,15 @@ def daily(g: pd.DataFrame, dates: pd.DatetimeIndex) -> pd.DataFrame:
     out["n_docs"] = out.n_docs.fillna(0).astype(int)
     out["neg_accel"] = out.neg_sent.diff()
     return out.rename_axis("date").reset_index()
+
+
+def topical(docs: pd.DataFrame) -> pd.DataFrame:
+    """Bỏ tin GDELT tiếng Anh lạc đề và gắn lại mã; documents.parquet dựng trước bộ lọc vẫn dùng được."""
+    gd = docs.source.eq("gdelt") & docs.lang.eq("en")
+    docs = docs[~gd | docs.title.map(on_topic)].copy()
+    gd = gd.loc[docs.index]
+    docs.loc[gd, "asset_tags"] = docs.title[gd].map(tag)
+    return docs
 
 
 VARIANTS = {"source_weighted": "text_daily_source_weighted.parquet", "ex_price": "text_daily_ex_price.parquet"}
@@ -78,7 +89,7 @@ def build(docs: pd.DataFrame, scores: pd.DataFrame, variant: str | None = None) 
 
 
 def main():
-    docs, scores = pd.read_parquet(D("interim", "documents.parquet")), pd.read_parquet(D("interim", "doc_scores.parquet"))
+    docs, scores = topical(pd.read_parquet(D("interim", "documents.parquet"))), pd.read_parquet(D("interim", "doc_scores.parquet"))
     for variant, name in [(None, "text_daily.parquet"), *VARIANTS.items()]:
         out = build(docs, scores, variant)
         out.to_parquet(D("processed", name), index=False)

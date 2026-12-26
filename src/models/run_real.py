@@ -19,6 +19,7 @@ import yaml
 
 from src.models.run import main as legacy_main, run_analysis, analysis_key
 from src.evaluation.hourly_event import hourly_prices
+from src.features.daily_index import topical
 from src.evaluation.report import write_results
 from src.utils.common import ROOT
 
@@ -182,7 +183,7 @@ def run_cycle(snapshot, output=ROOT/'outputs/tables/real'):
         inputs += sorted((ROOT/'data/raw').glob('*_1h_*.parquet'))
         inputs += [path for path in (ROOT/'data/processed/ucry_daily.parquet',
                                     ROOT/'data/processed/text_daily_source_weighted.parquet',
-                                    ROOT/'data/processed/text_daily_exclude_price.parquet') if path.is_file()]
+                                    ROOT/'data/processed/text_daily_ex_price.parquet') if path.is_file()]
         snapshot['run_key'] = analysis_key(inputs, config)
         market = pd.read_parquet(ROOT/'data/processed/market_daily.parquet')
         text = pd.read_parquet(ROOT/'data/processed/text_daily.parquet')
@@ -190,14 +191,14 @@ def run_cycle(snapshot, output=ROOT/'outputs/tables/real'):
         ucry = pd.read_parquet(ucry_path) if ucry_path.is_file() else None
         variants = {}
         for name, filename in [('source_weighted', 'text_daily_source_weighted.parquet'),
-                               ('exclude_price_speculation', 'text_daily_exclude_price.parquet')]:
+                               ('exclude_price_speculation', 'text_daily_ex_price.parquet')]:
             path = ROOT/'data/processed'/filename
             if path.is_file():
                 variants[name] = pd.read_parquet(path)
         event_inputs = None
         try:
             interim = ROOT/'data/interim'
-            event_inputs = (pd.read_parquet(interim/'documents.parquet'),
+            event_inputs = (topical(pd.read_parquet(interim/'documents.parquet')),
                             pd.read_parquet(interim/'doc_scores.parquet'), hourly_prices())
         except Exception:
             logging.exception('Hourly event inputs unavailable')

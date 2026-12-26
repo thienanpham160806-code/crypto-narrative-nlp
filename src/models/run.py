@@ -16,6 +16,7 @@ from src.models.robustness import run_robustness, adjust_pvalues
 from src.models.quantile import run_quantiles
 from src.evaluation.report import write_report
 from src.evaluation.hourly_event import run_real_events, hourly_prices
+from src.features.daily_index import topical
 from src.utils.common import ROOT
 
 
@@ -181,7 +182,7 @@ def main(real=False):
                         ('source_weighted', args.source_weighted_text), ('exclude_price_speculation', args.exclude_price_text)] if path}
                     figures = args.figures or str(ROOT/'outputs/figures'/('real' if real else 'synthetic'))
                     ucry = pd.read_parquet(args.ucry) if args.ucry and Path(args.ucry).is_file() else None
-                    event_inputs = (pd.read_parquet(event_paths[0]), pd.read_parquet(event_paths[1]), hourly_prices()) if real else None
+                    event_inputs = (topical(pd.read_parquet(event_paths[0])), pd.read_parquet(event_paths[1]), hourly_prices()) if real else None
                     tables = run_analysis(market, text, config, args.output, figures, real, args.refit_days,
                                           variants, ucry, event_inputs)
                     if real:

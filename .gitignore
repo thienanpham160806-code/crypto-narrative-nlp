@@ -37,3 +37,4 @@ data/interim/embeddings.npz
 data/interim/finbert_progress.csv
 .impeccable/review/
 .impeccable/mocks/
+outputs/model_ready/

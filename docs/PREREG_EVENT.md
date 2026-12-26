@@ -11,3 +11,7 @@ CAR cộng log return của đúng các nến trong cửa sổ; return ở nến
 Suy luận chính gom event thành trung bình theo ngày UTC, giữ nguyên khoảng trống ngày không có tin, rồi ước lượng sai số chuẩn HAC Bartlett 7 lag theo ngày lịch. Kiểm tra độ nhạy bằng bootstrap block 7 ngày, 1.999 lần lặp, seed 42. Báo MDE xấp xỉ `2,802 × SE` cho từng endpoint và cửa sổ. Các nhóm FinBERT, LM, narrative, trước tin, placebo và so sánh T0 công bố với GDELT seendate là phân tích phụ. Tương phản tin tốt trừ tin xấu mang tính khám phá; báo p Holm trên toàn bộ họ khám phá liên quan, ngoài p thô.
 
 Robustness nguồn text tách tin chung thị trường và tin riêng từng coin, kèm cờ thiếu text và tỷ lệ fallback theo coin. Phân tích này không thay thế đặc tả chính. Chỉ diễn giải kết quả thật cùng coverage, cỡ mẫu, và giới hạn của timestamp.
+
+## Bổ sung 2026-12-26: loại tin lạc đề
+
+Ghi trước khi chạy lại event trên kho tin đã lọc. Bộ lọc từ khóa cũ nhận cả tin không thuộc tiền mã hóa (ETH Zurich, mã UNDP-ETH, hóa chất ether, nhà nghỉ BnB, ngân hàng trung ương Bulgaria, "tether" nghĩa dây buộc, mật mã học, ký sinh trùng). Quy tắc loại nằm ở `NOISE` trong `src/data/news_gdelt.py`, chỉ đọc tiêu đề, không dùng giá hay kết quả kiểm định. Endpoint, cửa sổ và họ 9 kiểm định giữ nguyên.

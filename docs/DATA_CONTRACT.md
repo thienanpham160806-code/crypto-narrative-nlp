@@ -65,3 +65,8 @@ Trước khi có dữ liệu thật, Codex dùng `tests/fixtures/make_fixtures.p
 - Claude ghi `data/processed/REBUILD_DONE.json` **sau khi** hoàn tất `documents.parquet` và `text_daily.parquet`: `{"finished_utc": "ISO-8601 UTC", "gkg_days": 1369, "gkg_total": 1369, "text_daily_sha256": "SHA-256 hex", "documents_sha256": "SHA-256 hex"}`. Hash tính trên byte của `data/processed/text_daily.parquet` và `data/interim/documents.parquet`; `gkg_days/gkg_total` là độ phủ ngày GKG, không phải số ngày có tin.
 - Codex chỉ đọc snapshot khi `finished_utc` mới hơn lần chạy trước, hash khớp file thật và các file cùng sentinel không đổi qua hai lần poll liên tiếp (mặc định 120 giây). Khi `gkg_days < gkg_total`, chỉ chạy nếu có `--allow-partial`.
 - Sau mỗi lần kích hoạt, Codex ghi `outputs/tables/real/RUN_DONE.json`: `{"finished_utc": "ISO-8601 UTC", "input_sha256": "SHA-256 text_daily", "coverage_pct": 100.0, "status": "ok|partial|failed", "failed_steps": []}`. `partial` nghĩa là ít nhất một bước phân tích/xuất bản thất bại; `failed` nghĩa là không chạy được phân tích chính. Log theo dõi ở `outputs/tables/real/watch.log`.
+
+## 8. `outputs/model_ready/` — owner: Claude (`src/data/model_ready.py`)
+Bộ nộp Research Hub, sinh từ các file trên, không commit. `model_ready_data.xlsx` (coin × ngày, không ô trống; sheet `variables` ghi định nghĩa), `model_ready_data_event.zip` (tin × coin, cửa sổ theo PREREG_EVENT), `Data_raw/`.
+Đơn vị khác market_daily: r, RV, CAR tính bằng %; RV đã lấy căn. NEG/POS là tỷ trọng nhãn, không phải `neg_sent`/`pos_sent`.
+Tiêu đề GDELT tiếng Anh lạc đề (ETH Zurich, dimethyl ether…) bị loại bởi `daily_index.topical`, áp khi dựng text_daily và event; `documents.parquet` cũ vẫn dùng được. `outputs/tables/real` hiện có trước bộ lọc này.

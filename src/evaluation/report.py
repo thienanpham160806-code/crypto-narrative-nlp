@@ -300,9 +300,10 @@ def write_results(tables, output):
             '. Cờ missing_coin_text tách text riêng coin khỏi corpus chung.', '']
     if not event.empty:
         row = event.iloc[0]
-        lines += [f'Sự kiện giờ: {row.canonical_en_articles} tin canonical tiếng Anh, '
+        lines += [f'Sự kiện giờ: {row.scored_finbert_articles} tiêu đề tin GDELT và '
+                  f'{row.canonical_en_articles-row.scored_finbert_articles} hồ sơ SEC sau khử trùng lặp, '
                   f'{row.usable_event_rows} cặp tin–asset trên {row.usable_event_days} ngày; '
-                  f'{row.scored_finbert_articles} tin có FinBERT. Mẫu {row.first_event} đến {row.last_event}.', '']
+                  f'FinBERT chỉ chấm tin GDELT. Mẫu {row.first_event} đến {row.last_event}.', '']
         lines += [f'Bản documents có tin trên {row.gdelt_article_days} ngày GKG và {row.sec_article_days} ngày SEC; '
                   'đây là số ngày thực sự có tin, không phải số ngày GKG đã thu.', '']
     if not scope.empty:

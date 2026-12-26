@@ -43,7 +43,7 @@ def norm_title(t: str) -> str:
 
 
 def tag(text: str) -> list[str]:
-    return [k for k, rx in TAGS.items() if rx.search(text or "")]
+    return [k for k, rx in TAGS.items() if rx.search(news_gdelt.strip_noise(text))]
 
 
 def public_ts(pub: pd.Series, seen: pd.Series) -> pd.Series:
