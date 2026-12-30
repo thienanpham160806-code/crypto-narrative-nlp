@@ -73,4 +73,4 @@ Tiêu đề GDELT tiếng Anh lạc đề (ETH Zurich, dimethyl ether…) bị l
 
 ## 9. `outputs/tables/manuscript/` — `src/models/manuscript.py`
 Ước lượng đúng phương trình (1)–(3) của manuscript từ `model_ready_data.xlsx`; đặc tả và họ Holm ghi trong docstring, chốt trước khi chạy số thật. `outputs/tables/real` giữ đặc tả của paper tiếng Việt.
-`spec=manuscript`: độ trễ y từ t−1 như phương trình; `spec=add_y_t`: thêm y_t, là kiểm tra độ nhạy.
+`spec=manuscript`: có y_t và độ trễ 1–7; `spec=drop_y_t`: bỏ y_t, là kiểm tra độ nhạy.

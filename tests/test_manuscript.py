@@ -27,9 +27,9 @@ def data():
 
 
 def test_controls_match_equation_1():
-    assert ms.controls("RV", "ETH", "manuscript") == [f"RV_lag{i}" for i in range(1, 8)] + ["r_BTC"]
+    assert ms.controls("RV", "ETH", "manuscript") == ["RV"] + [f"RV_lag{i}" for i in range(1, 8)] + ["r_BTC"]
     assert "r_BTC" not in ms.controls("r", "BTC", "manuscript")
-    assert ms.controls("r", "ETH", "add_y_t")[0] == "r"
+    assert ms.controls("r", "ETH", "drop_y_t")[0] == "r_lag1"
     assert len(ms.NAR) == 8 and "NAR_other" not in ms.NAR
 
 

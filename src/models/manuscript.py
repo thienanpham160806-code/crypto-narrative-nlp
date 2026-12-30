@@ -1,9 +1,9 @@
 """Phương trình (1)–(3) của manuscript, ước lượng trên outputs/model_ready/model_ready_data.xlsx.
 
-(1) y_{t+h} ~ SENT + 8 NAR_k + NEWS + y_{t-1..t-7} + r_BTC (r_BTC chỉ cho altcoin; NAR_other là nhóm tham chiếu)
-(2) RV_{t+1} ~ NEG + POS + RV_{t-1..t-7} + r_BTC; Wald H0: b_NEG = b_POS; kèm hồi quy phân vị
+(1) y_{t+h} ~ SENT + 8 NAR_k + NEWS + y_{t..t-7} + r_BTC (r_BTC chỉ cho altcoin; NAR_other là nhóm tham chiếu)
+(2) RV_{t+1} ~ NEG + POS + RV_{t..t-7} + r_BTC; Wald H0: b_NEG = b_POS; kèm hồi quy phân vị
 (3) VAR(SENT, r, RV, logVol), lag theo AIC; chuỗi ADF p >= 0.05 được lấy sai phân bậc 1; Granger hai chiều
-spec = 'manuscript' đúng như viết (y từ t-1); 'add_y_t' thêm y_t vì y_t đã biết ở cuối ngày t.
+spec = 'manuscript' như trên; 'drop_y_t' là bản viết trước 30/12/2026 (y từ t-1), giữ làm kiểm tra độ nhạy.
 OLS HAC, lag = max(hac_lags, h-1). Chỉ dùng ngày có target <= split.valid_end; tập test không được đọc vào.
 Họ Holm: (spec, thước đo cảm xúc, horizon) cho từng nhóm hệ số; 5 coin cho Wald; toàn bộ 30 kiểm định cho Granger.
 Chạy: python -m src.models.manuscript
@@ -22,7 +22,7 @@ from src.features.daily_index import NARR
 from src.models.econometrics import regress
 from src.utils.common import CFG, O
 
-OUTCOMES, TONES, SPECS = ["r", "RV", "logVol"], ["SENT", "SENT_LM", "SENT_H4"], ["manuscript", "add_y_t"]
+OUTCOMES, TONES, SPECS = ["r", "RV", "logVol"], ["SENT", "SENT_LM", "SENT_H4"], ["manuscript", "drop_y_t"]
 NAR = [f"NAR_{k}" for k in NARR]
 SYSTEM = ["SENT", *OUTCOMES]
 
@@ -34,7 +34,7 @@ def development(data, horizon):
 
 
 def controls(y, symbol, spec):
-    current = [y] if spec == "add_y_t" else []
+    current = [] if spec == "drop_y_t" else [y]
     # Với BTC, r_BTC chính là r nên không đưa vào.
     return [*current, *[f"{y}_lag{i}" for i in range(1, 8)], *(["r_BTC"] if symbol != "BTC" else [])]
 
